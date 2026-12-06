@@ -73,6 +73,18 @@ cliquable hors clavier, focus visible 3 px). Reste (mineur) :
 - calculateur : 4 menus déroulants sans nom (`<label>` sans `for`) et pas de `<main>`.
 - Pages d'annonce non régénérées en v159 (identiques à v158 : 448) ; 449 annonces en ligne → régénérer en v160.
 
+**Audit SEO de la v159 (06/12/2026, contrôle des 482 pages + sitemaps)** — rien de cassé (liens internes, canonical,
+JSON-LD, sitemaps → pages existantes, robots.txt OK). À corriger en v160 (proposé, pas fait) :
+- 🔴 Visites Google en baisse : ≈ 160/semaine en oct.–nov. → 103 puis 96 les 2 dernières semaines (`visit_sources`,
+  qui n'enregistre que l'accueil : pas de détail par page). À croiser avec Search Console (Nadir).
+- 🔴 Pages d'annonce non régénérées (448 pages / 449 en ligne).
+- 🟠 13 titres d'annonce en double (27 pages, ex. « Appartement à louer à Liège — 700 €/mois » ×3) → ajouter surface/chambres ;
+  29 titres > 65 car. (ex. #579 : l'adresse complète est dans le champ ville) → couper.
+- 🟠 Article gré à gré (v155) : pas de redirection `.html` → URL propre dans `netlify.toml`, pas de version NL/hreflang.
+- 🟡 22 pages de blog sans `og:image` ; 16 descriptions > 160 car. ; 2 `<h1>` (logo en h1) sur 4 articles NL,
+  l'accueil (« Espace Agences ») et le calculateur ; `lastmod` absent pour `/` et `/confidentialite` ;
+  `suppression-compte.html` ni dans le sitemap ni en `noindex`.
+
 **Règles ajoutées**
 - Jamais de secret (clé Resend, token Instagram, keystore) dans le site, le dépôt ou le chat.
 - Toujours confirmer avant une suppression définitive. Ne rien supprimer dans `originaux/`.

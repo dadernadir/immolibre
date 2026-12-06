@@ -227,6 +227,10 @@ body.modal-open{overflow:hidden;position:fixed;width:100%;}
 .modal{padding-bottom:max(40px, env(safe-area-inset-bottom))!important;}
 ::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-thumb{background:#c8e6c9;border-radius:3px;}
 input:focus,select:focus{outline:none;border-color:#1b5e20!important;}
+:focus-visible{outline:3px solid #1b5e20;outline-offset:2px;}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #1b5e20!important;outline-offset:1px;box-shadow:0 0 0 5px rgba(27,94,32,.18);}
+.card:focus-visible{outline:3px solid #1b5e20;outline-offset:3px;}
+footer [role=link]{display:inline-block;min-height:44px;line-height:44px;padding:0 6px;}
 button:active{opacity:.85;transform:scale(.98);}
 .card{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.07);cursor:pointer;border:1px solid #f0f0f0;transition:all .2s;}
 .card:hover{box-shadow:0 8px 32px rgba(30,100,60,.13);transform:translateY(-2px);}
@@ -238,7 +242,7 @@ button:active{opacity:.85;transform:scale(.98);}
 select{padding:8px 12px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:12px;font-weight:600;color:#444;background:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;}
 .filter-panel{background:#fff;border-bottom:1px solid #e8f5e9;padding:12px 20px;}
 .filter-row{max-width:1100px;margin:0 auto;display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
-.filter-label{font-size:10px;color:#888;font-weight:700;letter-spacing:1px;white-space:nowrap;margin-bottom:4px;display:block;}
+.filter-label{font-size:10px;color:#6b6b6b;font-weight:700;letter-spacing:1px;white-space:nowrap;margin-bottom:4px;display:block;}
 input[type=range]{-webkit-appearance:none;width:100px;height:4px;border-radius:2px;background:#c8e6c9;border:none;padding:0;touch-action:pan-y;}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#1b5e20;cursor:pointer;}
 .sort-btn{padding:7px 13px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:11px;font-weight:700;color:#666;background:#fff;cursor:pointer;white-space:nowrap;transition:all .15s;}
@@ -271,7 +275,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
 .toast.info{border-left-color:#0d47a1;}
 .toast-icon{font-size:18px;flex-shrink:0;line-height:1.2;}
 .toast-msg{flex:1;line-height:1.4;word-break:break-word;}
-.toast-close{background:none;border:none;color:#999;font-size:18px;cursor:pointer;padding:0 0 0 4px;line-height:1;flex-shrink:0;}
+.toast-close{background:none;border:none;color:#6b6b6b;font-size:18px;cursor:pointer;padding:0 0 0 4px;line-height:1;flex-shrink:0;}
 @keyframes toastIn{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
 @keyframes toastOut{from{opacity:1;transform:translateY(0);}to{opacity:0;transform:translateY(-16px);}}
 
@@ -310,7 +314,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
      publication est ouverte, et se décale si la bannière d'installation PWA est visible
      en même temps (évite que les deux se chevauchent en bas de l'écran). -->
 <div id="stickyPublishCta" style="position:fixed;bottom:0;left:0;right:0;z-index:9990;padding:12px 16px;background:linear-gradient(to top,rgba(255,255,255,.98) 70%,rgba(255,255,255,0));">
-  <button onclick="openPostModal()" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:500px;margin:0 auto;padding:15px;border-radius:14px;border:none;background:#f57f17;color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(245,127,23,.4);">
+  <button onclick="openPostModal()" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:500px;margin:0 auto;padding:15px;border-radius:14px;border:none;background:#b45309;color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(245,127,23,.4);">
     🏡 Publier mon bien gratuitement
   </button>
 </div>
@@ -330,8 +334,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
   body:has(#page-admin:not(.hidden)) #stickyPublishCta{ display:none !important; } /* v157 : admin */
 </style>
 <div id="appLoader" style="position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .4s;">
-  <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:32px;color:#1b5e20;letter-spacing:-1px;margin-bottom:8px;">immo<span style="color:#f57f17;">libre</span></div>
-  <div style="font-size:11px;color:#888;letter-spacing:2px;margin-bottom:32px;">🇧🇪 L'IMMOBILIER BELGE GRATUIT</div>
+  <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:32px;color:#1b5e20;letter-spacing:-1px;margin-bottom:8px;">immo<span style="color:#b45309;">libre</span></div>
+  <div style="font-size:11px;color:#6b6b6b;letter-spacing:2px;margin-bottom:32px;">🇧🇪 L'IMMOBILIER BELGE GRATUIT</div>
   <div style="display:flex;gap:8px;">
     <div style="width:10px;height:10px;border-radius:50%;background:#1b5e20;animation:loaderDot 1.2s infinite ease-in-out;"></div>
     <div style="width:10px;height:10px;border-radius:50%;background:#1b5e20;animation:loaderDot 1.2s infinite ease-in-out .2s;"></div>
@@ -353,8 +357,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
 </style>
     <div id="headerLogo" style="padding:8px 20px;text-align:center;border-bottom:1px solid #f0f0f0;overflow:hidden;transition:all .25s;max-height:60px;opacity:1;position:relative;">
       <div onclick="showPage('home')" style="cursor:pointer;display:inline-block;">
-        <span style="font-family:'Playfair Display',serif;font-weight:900;font-size:24px;color:#1b5e20;letter-spacing:-1px;">immo<span style="color:#f57f17;">libre</span></span>
-        <span id="headerSlogan" style="font-size:10px;color:#888;letter-spacing:2px;display:block;margin-top:-2px;">🇧🇪 L'IMMOBILIER BELGE GRATUIT</span>
+        <span style="font-family:'Playfair Display',serif;font-weight:900;font-size:24px;color:#1b5e20;letter-spacing:-1px;">immo<span style="color:#b45309;">libre</span></span>
+        <span id="headerSlogan" style="font-size:10px;color:#6b6b6b;letter-spacing:2px;display:block;margin-top:-2px;">🇧🇪 L'IMMOBILIER BELGE GRATUIT</span>
       </div>
       <a href="https://wa.me/32483431977?text=Bonjour%2C%20je%20viens%20du%20site%20ImmoLibre.be%20%F0%9F%91%8B" target="_blank" rel="noopener noreferrer" id="waHeaderBtn" aria-label="Nous contacter sur WhatsApp" title="Contacter ImmoLibre sur WhatsApp" style="position:absolute;left:16px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 2px 8px rgba(37,211,102,.4);font-size:18px;line-height:1;">💬</a>
       <button onclick="toggleTheme()" id="themeBtn" aria-label="Changer le thème" style="position:absolute;right:64px;top:50%;transform:translateY(-50%);padding:5px 10px;border-radius:20px;border:1.5px solid var(--border);background:var(--bg-card);font-size:14px;cursor:pointer;line-height:1;">🌙</button>
@@ -428,7 +432,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
              sur les biens hors Belgique uniquement. -->
         <button id="abroadBtn" onclick="toggleAbroad()" type="button" style="padding:8px 14px;border-radius:10px;border:1.5px solid #e0e0e0;background:#fff;color:#1b5e20;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;">🌍 Étranger</button>
         <button id="nearMeBtn" onclick="toggleNearMe()" type="button" style="padding:8px 14px;border-radius:10px;border:1.5px solid #e0e0e0;background:#fff;color:#1b5e20;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;">📍 Autour de moi</button>
-        <select id="provinceFilter" onchange="applyFilters()">
+        <select id="provinceFilter" aria-label="Province" onchange="applyFilters()">
           <option>Toute la Belgique</option>
           <option>Bruxelles-Capitale</option>
           <option>Hainaut</option>
@@ -442,7 +446,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
           <option>Brabant flamand</option>
           <option>Limbourg</option>
         </select>
-        <select id="kindFilter" onchange="applyFilters()">
+        <select id="kindFilter" aria-label="Type de bien" onchange="applyFilters()">
           <option>Tous types</option><option>Maison</option><option>Appartement</option><option>Studio</option><option>Chambre</option>
           <option>Terrain</option><option>Garage</option><option>Chalet</option><option>Bungalow</option><option>Projet neuf</option><option>Commerce</option><option>Autre</option>
         </select>
@@ -462,7 +466,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
           <span class="filter-label">💰 BUDGET MAX</span>
           <div style="display:flex;align-items:center;gap:8px;">
             <input type="number" id="budgetRange" inputmode="numeric" min="0" placeholder="Sans limite" oninput="updateBudget()" style="width:110px;padding:7px 10px;border-radius:8px;border:1.5px solid #e0e0e0;font-size:13px;font-weight:700;color:#1b5e20;-moz-appearance:textfield;"/>
-            <span style="font-size:12px;color:#888;">€</span>
+            <span style="font-size:12px;color:#6b6b6b;">€</span>
             <span id="budgetVal" style="display:none;">Sans limite</span>
           </div>
         </div>
@@ -482,7 +486,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
           <span class="filter-label">📐 SURFACE MIN</span>
           <div style="display:flex;align-items:center;gap:8px;">
             <input type="number" id="surfaceRange" inputmode="numeric" min="0" placeholder="0" oninput="updateSurface()" style="width:80px;padding:7px 10px;border-radius:8px;border:1.5px solid #e0e0e0;font-size:13px;font-weight:700;color:#1b5e20;-moz-appearance:textfield;"/>
-            <span style="font-size:12px;color:#888;">m²</span>
+            <span style="font-size:12px;color:#6b6b6b;">m²</span>
             <span id="surfaceVal" style="display:none;">0 m²</span>
           </div>
         </div>
@@ -527,7 +531,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
       <details style="background:#fff;border:2px solid #c8e6c9;border-radius:16px;padding:18px 22px;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.04);">
         <summary style="font-size:15px;font-weight:800;color:#1b5e20;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;">
           <span>🤝 Pourquoi ImmoLibre est-il vraiment gratuit ?</span>
-          <span style="font-size:11px;color:#888;font-weight:600;">Cliquez pour lire</span>
+          <span style="font-size:11px;color:#6b6b6b;font-weight:600;">Cliquez pour lire</span>
         </summary>
         <div style="margin-top:14px;font-size:14px;color:#444;line-height:1.7;">
           <p style="margin-bottom:10px;">On comprend la méfiance — en immobilier, "gratuit" est rare. Voici la vérité, sans détour :</p>
@@ -545,7 +549,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
               <div style="font-size:12px;color:#555;">Hébergement européen, conformité RGPD stricte.</div>
             </div>
             <div style="background:#fff8e1;border-radius:10px;padding:12px 14px;">
-              <div style="font-size:13px;font-weight:800;color:#f57f17;margin-bottom:4px;">💰 Comment on gagne notre vie alors ?</div>
+              <div style="font-size:13px;font-weight:800;color:#b45309;margin-bottom:4px;">💰 Comment on gagne notre vie alors ?</div>
               <div style="font-size:12px;color:#555;">Avec les <strong>boosts optionnels (5€)</strong> pour les vendeurs qui veulent plus de visibilité. C'est tout. Et c'est volontaire.</div>
             </div>
           </div>
@@ -563,7 +567,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
           <button onclick="resetFilters()" style="padding:8px 14px;border-radius:10px;border:1.5px solid #e0e0e0;background:#fff;color:#666;font-size:11px;font-weight:700;cursor:pointer;">🔄 Réinitialiser</button>
-          <button onclick="openPostModal()" style="padding:10px 18px;border-radius:10px;border:none;background:#f57f17;color:#fff;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 4px 12px rgba(245,127,23,.3);">+ Publier gratuitement</button>
+          <button onclick="openPostModal()" style="padding:10px 18px;border-radius:10px;border:none;background:#b45309;color:#fff;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 4px 12px rgba(245,127,23,.3);">+ Publier gratuitement</button>
         </div>
       </div>
       <!-- 🏢 BANDEAU TÊTE D'AGENCE (visible si on filtre par agence) -->
@@ -581,10 +585,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         <button onclick="clearAgencyFilter()" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;margin-left:8px;padding:8px 14px;border-radius:10px;border:1.5px solid #ff9800;background:#fff;color:#e65100;font-size:12px;font-weight:800;cursor:pointer;">← Voir toutes les annonces</button>
       </div>
       <div id="listingsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;"></div>
-      <div id="noResults" class="hidden" style="text-align:center;padding:60px 20px;color:#999;">
+      <div id="noResults" class="hidden" style="text-align:center;padding:60px 20px;color:#6b6b6b;">
         <div style="font-size:52px;margin-bottom:12px;">🏡</div>
         <div style="font-size:18px;font-weight:800;color:#1b5e20;margin-bottom:8px;">Aucun résultat trouvé</div>
-        <div style="font-size:14px;color:#888;margin-bottom:20px;">Soyez le premier à publier dans cette catégorie !</div>
+        <div style="font-size:14px;color:#6b6b6b;margin-bottom:20px;">Soyez le premier à publier dans cette catégorie !</div>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
           <button onclick="resetFilters()" style="padding:10px 20px;border-radius:10px;border:1.5px solid #e0e0e0;background:#fff;color:#666;font-weight:700;cursor:pointer;">🔄 Réinitialiser les filtres</button>
           <button onclick="openPostModal()" style="padding:10px 20px;border-radius:10px;border:none;background:#1b5e20;color:#fff;font-weight:700;cursor:pointer;">+ Publier une annonce</button>
@@ -613,7 +617,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
   <!-- PAGE MENTIONS LÉGALES -->
   <div id="page-mentions" class="hidden" style="max-width:700px;margin:40px auto;padding:0 20px 60px;">
     <h2 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:900;margin-bottom:6px;">Mentions légales</h2>
-    <p style="color:#888;font-size:13px;margin-bottom:32px;">Dernière mise à jour : octobre 2026 · immolibre.be</p>
+    <p style="color:#6b6b6b;font-size:13px;margin-bottom:32px;">Dernière mise à jour : octobre 2026 · immolibre.be</p>
     <div style="display:flex;flex-direction:column;gap:20px;">
       <div style="background:#fff;border-radius:16px;padding:20px 24px;border:1px solid #e8f5e9;">
         <h3 style="font-size:15px;font-weight:800;color:#1b5e20;margin-bottom:8px;">Éditeur du site</h3>
@@ -640,7 +644,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
   <!-- PAGE CGU -->
   <div id="page-cgu" class="hidden" style="max-width:700px;margin:40px auto;padding:0 20px 60px;">
     <h2 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:900;margin-bottom:6px;">Conditions Générales d'Utilisation</h2>
-    <p style="color:#888;font-size:13px;margin-bottom:32px;">Dernière mise à jour : avril 2025 · immolibre.be</p>
+    <p style="color:#6b6b6b;font-size:13px;margin-bottom:32px;">Dernière mise à jour : avril 2025 · immolibre.be</p>
     <div style="display:flex;flex-direction:column;gap:20px;">
       <div style="background:#fff;border-radius:16px;padding:20px 24px;border:1px solid #e8f5e9;">
         <h3 style="font-size:15px;font-weight:800;color:#1b5e20;margin-bottom:8px;">1. Présentation de la plateforme</h3>
@@ -684,7 +688,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
   <!-- PAGE POLITIQUE DE CONFIDENTIALITÉ -->
   <div id="page-privacy" class="hidden" style="max-width:700px;margin:40px auto;padding:0 20px 60px;">
     <h2 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:900;margin-bottom:6px;">Politique de confidentialité</h2>
-    <p style="color:#888;font-size:13px;margin-bottom:32px;">Dernière mise à jour : avril 2025 · immolibre.be</p>
+    <p style="color:#6b6b6b;font-size:13px;margin-bottom:32px;">Dernière mise à jour : avril 2025 · immolibre.be</p>
     <div style="display:flex;flex-direction:column;gap:20px;">
 
       <div style="background:#e8f5e9;border-radius:16px;padding:20px 24px;border:1px solid #c8e6c9;">
@@ -732,7 +736,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
           <li><strong>Netlify</strong> (hébergement du site)</li>
           <li><strong>Stripe</strong> (traitement des paiements, pour les boosts uniquement)</li>
         </ul>
-        <p style="font-size:13px;color:#888;margin-top:8px;">Ces sous-traitants sont conformes au RGPD et soumis à des contrats de traitement de données.</p>
+        <p style="font-size:13px;color:#6b6b6b;margin-top:8px;">Ces sous-traitants sont conformes au RGPD et soumis à des contrats de traitement de données.</p>
       </div>
 
       <div style="background:#fff;border-radius:16px;padding:20px 24px;border:1px solid #e8f5e9;">
@@ -757,7 +761,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
       <div style="background:#fff;border-radius:16px;padding:20px 24px;border:1px solid #e8f5e9;">
         <h3 style="font-size:15px;font-weight:800;color:#1b5e20;margin-bottom:8px;">8. Cookies</h3>
         <p style="font-size:14px;color:#444;line-height:1.8;">ImmoLibre utilise des cookies <strong>strictement nécessaires</strong> au fonctionnement du service (session d'authentification, préférences de recherche). Nous utilisons également une mesure d'audience basique (source de visite : recherche, réseaux sociaux, direct) afin de comprendre l'origine du trafic et améliorer le site. Aucun cookie publicitaire tiers n'est utilisé.</p>
-        <p style="font-size:13px;color:#888;margin-top:8px;">Vous pouvez configurer votre navigateur pour bloquer les cookies non essentiels ; certaines fonctionnalités (connexion, favoris) pourraient alors être limitées.</p>
+        <p style="font-size:13px;color:#6b6b6b;margin-top:8px;">Vous pouvez configurer votre navigateur pour bloquer les cookies non essentiels ; certaines fonctionnalités (connexion, favoris) pourraient alors être limitées.</p>
       </div>
 
       <div style="background:#fff;border-radius:16px;padding:20px 24px;border:1px solid #e8f5e9;">
@@ -774,7 +778,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
   </div>
   <div id="page-apropos" class="hidden" style="max-width:700px;margin:40px auto;padding:0 20px 60px;">
     <h2 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:900;margin-bottom:6px;">Qui sommes-nous ? 🏠</h2>
-    <p style="color:#888;font-size:13px;margin-bottom:32px;">ImmoLibre.be · L'immobilier belge gratuit</p>
+    <p style="color:#6b6b6b;font-size:13px;margin-bottom:32px;">ImmoLibre.be · L'immobilier belge gratuit</p>
 
     <!-- Comment ça marche dans À propos -->
     <div style="background:#fff;border-radius:20px;padding:24px;margin-bottom:24px;border:1px solid #e8f5e9;">
@@ -855,7 +859,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
           <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#1b5e20,#2e7d32);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:22px;flex-shrink:0;">I</div>
           <div>
             <div style="font-weight:800;font-size:15px;color:#1a1a1a;">L'équipe ImmoLibre</div>
-            <div style="font-size:12px;color:#888;margin-top:2px;">Fondateurs · ImmoLibre.be</div>
+            <div style="font-size:12px;color:#6b6b6b;margin-top:2px;">Fondateurs · ImmoLibre.be</div>
             <div style="font-size:12px;color:#1b5e20;margin-top:4px;font-weight:700;cursor:pointer;" onclick="openContactModal()">📧 contact@immolibre.be</div>
           </div>
         </div>
@@ -910,8 +914,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
       <!-- STARTER -->
       <div style="background:#fff;border-radius:16px;padding:24px;border:1px solid #e8f5e9;box-shadow:0 2px 10px rgba(0,0,0,.04);">
         <div style="font-size:13px;font-weight:800;color:#666;letter-spacing:1px;">STARTER</div>
-        <div style="font-size:30px;font-weight:900;color:#1b5e20;margin:4px 0;">29,99 €<span style="font-size:14px;font-weight:600;color:#888;">/mois</span></div>
-        <div style="font-size:13px;color:#888;margin-bottom:14px;">Pour les petites agences</div>
+        <div style="font-size:30px;font-weight:900;color:#1b5e20;margin:4px 0;">29,99 €<span style="font-size:14px;font-weight:600;color:#6b6b6b;">/mois</span></div>
+        <div style="font-size:13px;color:#6b6b6b;margin-bottom:14px;">Pour les petites agences</div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px;">
           <div style="font-size:13.5px;color:#444;">✅ Jusqu'à <strong>15 biens</strong> en ligne</div>
           <div style="font-size:13.5px;color:#444;">✅ Badge « Agence vérifiée »</div>
@@ -923,16 +927,16 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
 
       <!-- PRO -->
       <div style="background:#fff;border-radius:16px;padding:24px;border:2px solid #1b5e20;box-shadow:0 4px 16px rgba(27,94,32,.12);position:relative;">
-        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#f57f17;color:#fff;padding:4px 16px;border-radius:20px;font-size:11px;font-weight:900;white-space:nowrap;">⭐ POPULAIRE</div>
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#b45309;color:#fff;padding:4px 16px;border-radius:20px;font-size:11px;font-weight:900;white-space:nowrap;">⭐ POPULAIRE</div>
         <div style="font-size:13px;font-weight:800;color:#1b5e20;letter-spacing:1px;">PRO</div>
-        <div style="font-size:30px;font-weight:900;color:#1b5e20;margin:4px 0;">49,99 €<span style="font-size:14px;font-weight:600;color:#888;">/mois</span></div>
-        <div style="font-size:13px;color:#888;margin-bottom:14px;">Pour les agences actives</div>
+        <div style="font-size:30px;font-weight:900;color:#1b5e20;margin:4px 0;">49,99 €<span style="font-size:14px;font-weight:600;color:#6b6b6b;">/mois</span></div>
+        <div style="font-size:13px;color:#6b6b6b;margin-bottom:14px;">Pour les agences actives</div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px;">
           <div style="font-size:13.5px;color:#444;">✅ Jusqu'à <strong>50 biens</strong> en ligne</div>
           <div style="font-size:13.5px;color:#444;">✅ Tout le pack Starter</div>
           <div style="font-size:13.5px;color:#444;">✅ Vidéos YouTube / TikTok intégrées</div>
           <div style="font-size:13.5px;color:#444;">✅ Statistiques détaillées</div>
-          <div style="font-size:13.5px;color:#444;">✅ 10 boosts offerts / mois <span style="color:#888;">(3 actifs simultanément max)</span></div>
+          <div style="font-size:13.5px;color:#444;">✅ 10 boosts offerts / mois <span style="color:#6b6b6b;">(3 actifs simultanément max)</span></div>
         </div>
         <button onclick="subscribeAgence('https://buy.stripe.com/8x2bIT5eh1Cg9WWfxZawo01','Pro')" style="width:100%;padding:14px;border-radius:12px;border:none;background:#1b5e20;color:#fff;font-size:14px;font-weight:800;cursor:pointer;">Choisir Pro</button>
       </div>
@@ -940,13 +944,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
       <!-- PREMIUM -->
       <div style="background:#fff;border-radius:16px;padding:24px;border:1px solid #e8f5e9;box-shadow:0 2px 10px rgba(0,0,0,.04);">
         <div style="font-size:13px;font-weight:800;color:#666;letter-spacing:1px;">PREMIUM</div>
-        <div style="font-size:30px;font-weight:900;color:#1b5e20;margin:4px 0;">99,99 €<span style="font-size:14px;font-weight:600;color:#888;">/mois</span></div>
-        <div style="font-size:13px;color:#888;margin-bottom:14px;">Pour les grandes agences</div>
+        <div style="font-size:30px;font-weight:900;color:#1b5e20;margin:4px 0;">99,99 €<span style="font-size:14px;font-weight:600;color:#6b6b6b;">/mois</span></div>
+        <div style="font-size:13px;color:#6b6b6b;margin-bottom:14px;">Pour les grandes agences</div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px;">
           <div style="font-size:13.5px;color:#444;">✅ <strong>Biens illimités</strong></div>
           <div style="font-size:13.5px;color:#444;">✅ Tout le pack Pro</div>
           <div style="font-size:13.5px;color:#444;">✅ Mise en avant prioritaire</div>
-          <div style="font-size:13.5px;color:#444;">✅ Boosts <strong>illimités par mois</strong> <span style="color:#888;">(5 actifs simultanément max)</span></div>
+          <div style="font-size:13.5px;color:#444;">✅ Boosts <strong>illimités par mois</strong> <span style="color:#6b6b6b;">(5 actifs simultanément max)</span></div>
           <div style="font-size:13.5px;color:#444;">✅ Support prioritaire</div>
         </div>
         <button onclick="subscribeAgence('https://buy.stripe.com/00wdR18qt1Cgb103Phawo03','Premium')" style="width:100%;padding:14px;border-radius:12px;border:2px solid #1b5e20;background:#fff;color:#1b5e20;font-size:14px;font-weight:800;cursor:pointer;">Choisir Premium</button>
@@ -964,12 +968,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
   <!-- PAGE FAVORIS -->
   <div id="page-favoris" class="hidden" style="max-width:1100px;margin:0 auto;padding:24px 16px;">
     <h2 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px;">❤️ Vos favoris</h2>
-    <p style="color:#888;font-size:13px;margin-bottom:20px;">Les annonces que vous avez sauvegardées</p>
+    <p style="color:#6b6b6b;font-size:13px;margin-bottom:20px;">Les annonces que vous avez sauvegardées</p>
     <div id="favorisGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;"></div>
     <div id="favorisEmpty" class="hidden" style="text-align:center;padding:60px 20px;">
       <div style="font-size:52px;margin-bottom:12px;">❤️</div>
       <div style="font-size:16px;font-weight:700;color:#1a1a1a;">Aucun favori pour l'instant</div>
-      <p style="color:#888;font-size:13px;margin-top:8px;">Cliquez sur "Sauvegarder" dans une annonce pour la retrouver ici.</p>
+      <p style="color:#6b6b6b;font-size:13px;margin-top:8px;">Cliquez sur "Sauvegarder" dans une annonce pour la retrouver ici.</p>
       <button onclick="showPage('home')" style="margin-top:16px;padding:10px 24px;border-radius:10px;border:none;background:#1b5e20;color:#fff;font-weight:700;cursor:pointer;">Voir les annonces</button>
     </div>
   </div>
@@ -980,7 +984,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
       <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
         <div>
           <h2 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#1b5e20;">🗺️ Carte des annonces</h2>
-          <p style="font-size:12px;color:#888;margin-top:2px;">Seules les annonces dont le vendeur a accepté l'affichage sont visibles.</p>
+          <p style="font-size:12px;color:#6b6b6b;margin-top:2px;">Seules les annonces dont le vendeur a accepté l'affichage sont visibles.</p>
         </div>
         <div id="mapCount" style="font-size:12px;font-weight:700;color:#2e7d32;background:#e8f5e9;padding:6px 14px;border-radius:20px;"></div>
       </div>
@@ -991,13 +995,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
   <!-- PAGE COMPTE -->
   <div id="page-compte" class="hidden" style="max-width:440px;margin:40px auto;padding:0 20px 60px;">
     <h2 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:6px;text-align:center;">Mon compte</h2>
-    <p style="text-align:center;color:#888;font-size:13px;margin-bottom:24px;">Accédez à vos annonces et gérez votre profil</p>
+    <p style="text-align:center;color:#6b6b6b;font-size:13px;margin-bottom:24px;">Accédez à vos annonces et gérez votre profil</p>
 
     <!-- VUE NON CONNECTÉ -->
     <div id="authView">
-      <div style="display:flex;border-radius:12px;overflow:hidden;border:1.5px solid #e0e0e0;margin-bottom:20px;">
-        <button id="tabLogin" role="tab" onclick="switchAuthTab('login')" style="flex:1;padding:10px;border:none;background:#1b5e20;color:#fff;font-size:13px;font-weight:700;cursor:pointer;">Se connecter</button>
-        <button id="tabRegister" role="tab" onclick="switchAuthTab('register')" style="flex:1;padding:10px;border:none;background:#fff;color:#666;font-size:13px;font-weight:700;cursor:pointer;">S'inscrire</button>
+      <div role="tablist" aria-label="Connexion ou inscription" style="display:flex;border-radius:12px;overflow:hidden;border:1.5px solid #e0e0e0;margin-bottom:20px;">
+        <button id="tabLogin" role="tab" aria-selected="true" onclick="switchAuthTab('login')" style="flex:1;padding:10px;border:none;background:#1b5e20;color:#fff;font-size:13px;font-weight:700;cursor:pointer;">Se connecter</button>
+        <button id="tabRegister" role="tab" aria-selected="false" tabindex="-1" onclick="switchAuthTab('register')" style="flex:1;padding:10px;border:none;background:#fff;color:#666;font-size:13px;font-weight:700;cursor:pointer;">S'inscrire</button>
       </div>
       <div id="authError" class="hidden" role="alert" aria-live="polite" style="background:#ffebee;border:1px solid #ffcdd2;border-radius:10px;padding:12px;font-size:13px;color:#c62828;margin-bottom:14px;font-weight:600;"></div>
 
@@ -1016,7 +1020,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
 
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
         <div style="flex:1;height:1px;background:#e0e0e0;"></div>
-        <span style="font-size:11px;color:#aaa;font-weight:600;">OU AVEC MOT DE PASSE</span>
+        <span style="font-size:11px;color:#6b6b6b;font-weight:600;">OU AVEC MOT DE PASSE</span>
         <div style="flex:1;height:1px;background:#e0e0e0;"></div>
       </div>
 
@@ -1026,14 +1030,14 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         <div><label for="authPassword" style="font-size:12px;color:#555;font-weight:700;letter-spacing:1px;">MOT DE PASSE</label>
         <div style="position:relative;">
           <input id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="Minimum 8 caractères" onkeydown="if(event.key==='Enter'){event.preventDefault();handleAuth();}" style="width:100%;padding:12px 44px 12px 14px;border-radius:10px;margin-top:4px;border:1.5px solid #e0e0e0;font-size:16px;display:block;"/>
-          <button type="button" onclick="togglePasswordVisibility();this.setAttribute('aria-pressed', document.getElementById('authPassword').type==='text');" aria-label="Afficher le mot de passe" aria-pressed="false" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px;color:#888;padding:4px;" id="eyeBtn">👁️</button>
+          <button type="button" onclick="togglePasswordVisibility();this.setAttribute('aria-pressed', document.getElementById('authPassword').type==='text');" aria-label="Afficher le mot de passe" aria-pressed="false" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px;color:#6b6b6b;padding:4px;" id="eyeBtn">👁️</button>
         </div></div>
       </div>
       <button id="authBtn" onclick="handleAuth()" style="width:100%;padding:14px;border-radius:12px;border:none;background:#1b5e20;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:16px;">Se connecter</button>
       <div style="text-align:center;margin-top:10px;">
         <a href="#" id="forgotPasswordLink" onclick="event.preventDefault();handleForgotPassword();" style="font-size:12px;color:#1b5e20;text-decoration:underline;font-weight:600;">Mot de passe oublié ?</a>
       </div>
-      <p style="text-align:center;font-size:11px;color:#aaa;margin-top:12px;">Vos données sont protégées conformément au RGPD 🔒</p>
+      <p style="text-align:center;font-size:11px;color:#6b6b6b;margin-top:12px;">Vos données sont protégées conformément au RGPD 🔒</p>
     </div>
 
     <!-- VUE CONNECTÉ -->
@@ -1078,19 +1082,19 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
           <span style="font-size:13px;font-weight:900;color:#e65100;letter-spacing:.5px;">OUTILS AGENCE PRO</span>
         </div>
         <p style="font-size:12px;color:#5d4037;margin-bottom:12px;line-height:1.6;">Gagnez du temps : importez vos annonces depuis votre CRM en un clic.</p>
-        <button onclick="openImportModal()" style="width:100%;padding:12px;border-radius:10px;border:none;background:#f57f17;color:#fff;font-size:13px;font-weight:800;cursor:pointer;">📊 Importer un fichier CSV</button>
+        <button onclick="openImportModal()" style="width:100%;padding:12px;border-radius:10px;border:none;background:#b45309;color:#fff;font-size:13px;font-weight:800;cursor:pointer;">📊 Importer un fichier CSV</button>
         <button onclick="openImportUrlModal()" style="width:100%;padding:12px;border-radius:10px;border:none;background:#1b5e20;color:#fff;font-size:13px;font-weight:800;cursor:pointer;margin-top:8px;">🔗 Importer depuis une URL</button>
       </div>
 
       <button onclick="handleLogout()" style="width:100%;padding:14px;border-radius:12px;border:2px solid #e53935;background:transparent;color:#e53935;font-weight:700;font-size:14px;cursor:pointer;margin-top:20px;">Se déconnecter</button>
-      <button onclick="ouvrirSuppressionCompte()" style="width:100%;padding:10px;border-radius:12px;border:none;background:transparent;color:#999;font-weight:600;font-size:12px;cursor:pointer;margin-top:10px;text-decoration:underline;">Supprimer mon compte et mes données</button>
+      <button onclick="ouvrirSuppressionCompte()" style="width:100%;padding:10px;border-radius:12px;border:none;background:transparent;color:#6b6b6b;font-weight:600;font-size:12px;cursor:pointer;margin-top:10px;text-decoration:underline;">Supprimer mon compte et mes données</button>
 
       <!-- Notifications push -->
       <div id="notifSection" style="margin-top:16px;background:#f8faf8;border-radius:14px;padding:14px;border:1px solid #e8f5e9;">
         <div style="font-size:13px;font-weight:800;color:#1a1a1a;margin-bottom:6px;">🔔 Notifications push</div>
-        <div style="font-size:12px;color:#888;margin-bottom:10px;">Recevez une notification quand vous avez un nouveau message</div>
+        <div style="font-size:12px;color:#6b6b6b;margin-bottom:10px;">Recevez une notification quand vous avez un nouveau message</div>
         <button id="notifBtn" onclick="toggleNotifications()" style="width:100%;padding:10px;border-radius:10px;border:none;background:#1b5e20;color:#fff;font-size:13px;font-weight:700;cursor:pointer;">🔔 Activer les notifications</button>
-        <div id="notifStatus" style="font-size:11px;color:#888;text-align:center;margin-top:6px;"></div>
+        <div id="notifStatus" style="font-size:11px;color:#6b6b6b;text-align:center;margin-top:6px;"></div>
       </div>
     </div>
   </div>
@@ -1099,12 +1103,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
   <div id="page-404" class="hidden" style="max-width:500px;margin:80px auto;padding:0 20px;text-align:center;">
     <div style="font-size:80px;margin-bottom:16px;">🏚️</div>
     <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:#1b5e20;margin-bottom:8px;">Page introuvable</h2>
-    <p style="color:#888;font-size:14px;line-height:1.7;margin-bottom:28px;">Cette page n'existe pas ou a été déplacée.<br/>Pas de panique, les annonces sont toujours là !</p>
+    <p style="color:#6b6b6b;font-size:14px;line-height:1.7;margin-bottom:28px;">Cette page n'existe pas ou a été déplacée.<br/>Pas de panique, les annonces sont toujours là !</p>
     <div style="display:flex;flex-direction:column;gap:10px;max-width:280px;margin:0 auto;">
       <button onclick="showPage('home')" style="padding:14px;border-radius:12px;border:none;background:#1b5e20;color:#fff;font-size:14px;font-weight:800;cursor:pointer;">🏠 Retour à l'accueil</button>
       <button onclick="openPostModal()" style="padding:14px;border-radius:12px;border:2px solid #1b5e20;background:transparent;color:#1b5e20;font-size:14px;font-weight:700;cursor:pointer;">+ Publier une annonce</button>
     </div>
-    <div style="margin-top:32px;font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:#e0e0e0;">immo<span style="color:#f57f17;">libre</span></div>
+    <div style="margin-top:32px;font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:#e0e0e0;">immo<span style="color:#b45309;">libre</span></div>
   </div>
   <footer style="background:#1b5e20;color:rgba(255,255,255,.7);padding:24px 20px;text-align:center;margin-top:8px;">
     <div style="font-family:'Playfair Display',serif;color:#fff;font-weight:900;font-size:18px;margin-bottom:4px;">immo<span style="color:#ffcc02;">libre</span></div>
@@ -1173,7 +1177,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
     <div id="importStep3" class="hidden" style="text-align:center;padding:20px 0;">
       <div style="font-size:48px;margin-bottom:12px;">⏳</div>
       <div style="font-size:14px;font-weight:700;color:#1b5e20;margin-bottom:8px;">Import en cours…</div>
-      <div id="importProgress" style="font-size:12px;color:#888;">Préparation…</div>
+      <div id="importProgress" style="font-size:12px;color:#6b6b6b;">Préparation…</div>
       <div style="background:#e8f5e9;border-radius:10px;height:6px;margin-top:14px;overflow:hidden;">
         <div id="importProgressBar" style="height:100%;background:#1b5e20;width:0%;transition:width .3s;"></div>
       </div>
@@ -1215,7 +1219,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
     <div id="urlStep2" class="hidden" style="text-align:center;padding:24px 0;">
       <div style="font-size:48px;margin-bottom:12px;">⏳</div>
       <div style="font-size:14px;font-weight:700;color:#1b5e20;margin-bottom:8px;">Extraction en cours…</div>
-      <div style="font-size:12px;color:#888;">L'IA analyse la page et télécharge les photos.<br/>15 à 30 secondes en moyenne.</div>
+      <div style="font-size:12px;color:#6b6b6b;">L'IA analyse la page et télécharge les photos.<br/>15 à 30 secondes en moyenne.</div>
     </div>
 
     <!-- ÉTAPE 3 : preview -->
@@ -1225,13 +1229,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
       </div>
       <div id="urlPreviewBox" style="background:#fafafa;border-radius:12px;padding:14px;margin-bottom:14px;border:1px solid #eee;"></div>
       <div id="urlAgencyWrap" style="margin-bottom:12px;">
-        <label style="font-size:11px;color:#888;font-weight:600;">Nom de l'agence (apparaîtra comme badge)</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:600;">Nom de l'agence (apparaîtra comme badge)</label>
         <input id="urlAgencyName" type="text" placeholder="ex: Godin Immobilier" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #ffcc02;font-size:14px;margin-top:4px;display:block;box-sizing:border-box;background:#fff;"/>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;">
         <button onclick="publishExtracted()" id="publishExtractedBtn" type="button" style="width:100%;padding:14px;border-radius:10px;border:none;background:#1b5e20;color:#fff;font-size:14px;font-weight:800;cursor:pointer;">✅ Publier directement</button>
         <button onclick="editExtractedInForm()" type="button" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid #e0e0e0;background:#fff;color:#444;font-size:13px;font-weight:700;cursor:pointer;">📝 Modifier d'abord</button>
-        <button onclick="resetUrlImport()" type="button" style="width:100%;padding:10px;border-radius:10px;border:none;background:transparent;color:#888;font-size:12px;font-weight:600;cursor:pointer;">← Importer une autre URL</button>
+        <button onclick="resetUrlImport()" type="button" style="width:100%;padding:10px;border-radius:10px;border:none;background:transparent;color:#6b6b6b;font-size:12px;font-weight:600;cursor:pointer;">← Importer une autre URL</button>
       </div>
     </div>
 
@@ -1265,17 +1269,17 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
     </div>
     <p style="color:#666;font-size:13px;margin-bottom:16px;line-height:1.7;">Recevez par email les nouvelles annonces qui correspondent à vos critères !</p>
     <div style="display:flex;flex-direction:column;gap:12px;">
-      <div><label style="font-size:11px;color:#888;font-weight:600;">VOTRE EMAIL</label><input type="email" id="alertEmail" placeholder="votre@email.be" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
-      <div><label style="font-size:11px;color:#888;font-weight:600;">TYPE DE BIEN</label>
+      <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">VOTRE EMAIL</label><input type="email" id="alertEmail" placeholder="votre@email.be" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
+      <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">TYPE DE BIEN</label>
         <select style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option>Tous types</option><option>Maison</option><option>Appartement</option><option>Studio</option><option>Chambre</option><option>Terrain</option><option>Garage</option><option>Chalet</option><option>Bungalow</option><option>Projet neuf</option><option>Commerce</option><option>Autre</option>
         </select>
       </div>
-      <div><label style="font-size:11px;color:#888;font-weight:600;">VILLE</label><input placeholder="ex: Bruxelles" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
-      <div><label style="font-size:11px;color:#888;font-weight:600;">BUDGET MAX (€)</label><input type="number" placeholder="ex: 300000" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
+      <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">VILLE</label><input placeholder="ex: Bruxelles" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
+      <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">BUDGET MAX (€)</label><input type="number" placeholder="ex: 300000" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
     </div>
     <button onclick="confirmAlert()" style="width:100%;padding:16px;border-radius:12px;border:none;background:#1b5e20;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:16px;">🔔 Activer mon alerte gratuite</button>
-    <p style="text-align:center;font-size:11px;color:#aaa;margin-top:10px;">Gratuit · Résiliable à tout moment</p>
+    <p style="text-align:center;font-size:11px;color:#6b6b6b;margin-top:10px;">Gratuit · Résiliable à tout moment</p>
   </div>
 </div>
 <div id="listingModal" class="overlay hidden" role="dialog" aria-modal="true" onclick="closeModal()">
@@ -1292,7 +1296,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
       <div style="position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,.45);color:#fff;border-radius:8px;padding:3px 8px;font-size:11px;font-weight:700;pointer-events:none;">🔍 Agrandir</div>
     </div>
     <h2 id="modalTitle" style="font-size:22px;font-weight:900;color:#1a1a1a;margin-bottom:4px;"></h2>
-    <div id="modalSub" style="color:#888;font-size:13px;margin-bottom:12px;"></div>
+    <div id="modalSub" style="color:#6b6b6b;font-size:13px;margin-bottom:12px;"></div>
     <div id="modalProBanner" style="display:none;"></div>
     <div id="modalPrice" style="font-size:26px;font-weight:900;color:#1b5e20;margin-bottom:16px;"></div>
     <div id="modalStats" style="display:flex;gap:10px;margin-bottom:16px;"></div>
@@ -1313,7 +1317,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
     <div id="modalViews" style="text-align:center;font-size:11px;color:#bbb;margin-bottom:10px;"></div>
     <div id="modalVerified" style="margin-bottom:10px;"></div>
     <button id="modalBoostBtn" onclick="boostFromModal()" style="width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#f57f17,#ff9800);color:#fff;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:10px;">⚡ Booster cette annonce</button>
-    <button onclick="openReportModal()" style="width:100%;padding:10px;border-radius:10px;border:1.5px solid #e0e0e0;background:transparent;color:#aaa;font-size:12px;font-weight:600;cursor:pointer;">🚩 Signaler cette annonce</button>
+    <button onclick="openReportModal()" style="width:100%;padding:10px;border-radius:10px;border:1.5px solid #e0e0e0;background:transparent;color:#6b6b6b;font-size:12px;font-weight:600;cursor:pointer;">🚩 Signaler cette annonce</button>
   </div>
 </div>
 
@@ -1323,7 +1327,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
       <div>
         <h3 style="font-size:20px;font-weight:900;color:#1a1a1a;">⚡ Booster mon annonce</h3>
-        <p style="font-size:13px;color:#888;margin-top:2px;">Choisissez votre formule de visibilité</p>
+        <p style="font-size:13px;color:#6b6b6b;margin-top:2px;">Choisissez votre formule de visibilité</p>
         <p id="boostTarget" style="font-size:12.5px;color:#1b5e20;font-weight:700;margin-top:6px;"></p>
       </div>
       <button onclick="closeBoostModal()" type="button" aria-label="Fermer" style="border:none;background:#f5f5f5;border-radius:50%;width:32px;height:32px;cursor:pointer;flex-shrink:0;">✕</button>
@@ -1338,7 +1342,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
           <div>
             <div style="font-weight:900;font-size:16px;color:#1a1a1a;">⚡ Starter</div>
             <div class="price-big" style="color:#1b5e20;">4,99 €</div>
-            <div style="font-size:11px;color:#888;">paiement unique · 7 jours</div>
+            <div style="font-size:11px;color:#6b6b6b;">paiement unique · 7 jours</div>
           </div>
           <div id="check-starter" style="width:24px;height:24px;border-radius:50%;background:#1b5e20;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex-shrink:0;">✓</div>
         </div>
@@ -1356,8 +1360,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-top:8px;">
           <div>
             <div style="font-weight:900;font-size:16px;color:#1a1a1a;">⭐ Premium</div>
-            <div class="price-big" style="color:#f57f17;">9,99 €</div>
-            <div style="font-size:11px;color:#888;">paiement unique · 15 jours</div>
+            <div class="price-big" style="color:#b45309;">9,99 €</div>
+            <div style="font-size:11px;color:#6b6b6b;">paiement unique · 15 jours</div>
           </div>
           <div id="check-popular" style="width:24px;height:24px;border-radius:50%;background:#e0e0e0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex-shrink:0;"></div>
         </div>
@@ -1385,7 +1389,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
     <div style="background:#f8faf8;border-radius:14px;padding:16px;margin-bottom:16px;border:1px solid #e8f5e9;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <div>
-          <div style="font-size:12px;color:#888;margin-bottom:2px;">Formule choisie</div>
+          <div style="font-size:12px;color:#6b6b6b;margin-bottom:2px;">Formule choisie</div>
           <div id="boostChoiceLabel" style="font-weight:800;font-size:15px;color:#1a1a1a;">⚡ Starter — 7 jours</div>
         </div>
         <div id="boostChoicePrice" style="font-size:24px;font-weight:900;color:#1b5e20;">4,99 €</div>
@@ -1395,7 +1399,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
     <button onclick="confirmBoost()" style="width:100%;padding:16px;border-radius:14px;border:none;background:linear-gradient(135deg,#f57f17,#ff9800);color:#fff;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 6px 20px rgba(245,127,23,.35);">
       💳 Payer et booster maintenant
     </button>
-    <p style="text-align:center;font-size:11px;color:#aaa;margin-top:12px;">Paiement sécurisé via Stripe • Visa / Mastercard / Bancontact</p>
+    <p style="text-align:center;font-size:11px;color:#6b6b6b;margin-top:12px;">Paiement sécurisé via Stripe • Visa / Mastercard / Bancontact</p>
   </div>
 </div>
 
@@ -1425,19 +1429,19 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
       <div id="formError" class="hidden" style="background:#ffebee;border:1px solid #ffcdd2;border-radius:10px;padding:12px;font-size:13px;color:#c62828;margin-bottom:14px;font-weight:600;"></div>
       <div style="display:flex;flex-direction:column;gap:12px;">
         <div>
-          <label style="font-size:11px;color:#888;font-weight:600;">Vente ou location</label>
+          <label style="font-size:11px;color:#6b6b6b;font-weight:600;">Vente ou location</label>
           <select id="f_type" onchange="updateChargesField()" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
             <option value="vente">Vente</option><option value="location">Location</option>
           </select>
         </div>
-        <div><label style="font-size:11px;color:#888;font-weight:600;">Type de bien</label>
+        <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Type de bien</label>
         <select id="f_kind" onchange="updateTerrainField()" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option>Maison</option><option>Appartement</option><option>Studio</option><option>Chambre</option><option>Terrain</option><option>Garage</option><option>Chalet</option><option>Bungalow</option><option>Projet neuf</option><option>Commerce</option><option>Autre</option>
         </select></div>
         <!-- 🌍 v111 : pays du bien. Belgique par défaut : rien ne change pour la
              très grande majorité des annonces. Hors Belgique, l'autocomplétion des
              communes belges et le format du code postal ne s'appliquent plus. -->
-        <div><label style="font-size:11px;color:#888;font-weight:600;">Pays <span style="color:#e53935;">*</span></label>
+        <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Pays <span style="color:#e53935;">*</span></label>
         <select id="f_pays" onchange="onPaysChange()" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="BE">🇧🇪 Belgique</option>
           <option value="FR">🇫🇷 France</option>
@@ -1449,25 +1453,25 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
           <option value="IT">🇮🇹 Italie</option>
           <option value="XX">🌍 Autre pays</option>
         </select></div>
-        <div style="position:relative;"><label style="font-size:11px;color:#888;font-weight:600;">Ville <span style="color:#e53935;">*</span></label><input id="f_city" placeholder="ex: Bruxelles" oninput="searchCommuneForm(this)" autocomplete="off" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/><div id="cityDropdown" class="hidden" style="position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid #e0e0e0;border-radius:10px;margin-top:4px;max-height:200px;overflow-y:auto;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.1);"></div></div>
-        <div><label style="font-size:11px;color:#888;font-weight:600;">Code postal <span style="color:#e53935;">*</span></label><input id="f_zip" placeholder="ex: 1000" type="text" inputmode="numeric" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
-        <div><label style="font-size:11px;color:#888;font-weight:600;">Surface habitable (m²)</label><input id="f_surface" placeholder="ex: 120" type="number" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
-        <div id="f_terrain_wrap"><label style="font-size:11px;color:#888;font-weight:600;">Surface du terrain (m²) <span style="color:#aaa;font-weight:400;">— maison, villa, chalet, terrain</span></label><input id="f_terrain" placeholder="ex: 500" type="number" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
-        <div><label style="font-size:11px;color:#888;font-weight:600;">Prix <span style="color:#e53935;">*</span></label><input id="f_price" placeholder="ex: 950" type="number" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
+        <div style="position:relative;"><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Ville <span style="color:#e53935;">*</span></label><input id="f_city" placeholder="ex: Bruxelles" oninput="searchCommuneForm(this)" autocomplete="off" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/><div id="cityDropdown" class="hidden" style="position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid #e0e0e0;border-radius:10px;margin-top:4px;max-height:200px;overflow-y:auto;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.1);"></div></div>
+        <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Code postal <span style="color:#e53935;">*</span></label><input id="f_zip" placeholder="ex: 1000" type="text" inputmode="numeric" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
+        <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Surface habitable (m²)</label><input id="f_surface" placeholder="ex: 120" type="number" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
+        <div id="f_terrain_wrap"><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Surface du terrain (m²) <span style="color:#6b6b6b;font-weight:400;">— maison, villa, chalet, terrain</span></label><input id="f_terrain" placeholder="ex: 500" type="number" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
+        <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Prix <span style="color:#e53935;">*</span></label><input id="f_price" placeholder="ex: 950" type="number" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
         <div id="f_charges_wrap" class="hidden">
           <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;cursor:pointer;margin-bottom:8px;font-size:13px;font-weight:600;">
             <input type="checkbox" id="f_charges_incluses" onchange="toggleCharges()" style="width:18px;height:18px;accent-color:#1b5e20;flex-shrink:0;"/>
             <span>✅ Charges incluses dans le loyer</span>
           </label>
           <div id="f_charges_montant_wrap">
-            <label style="font-size:11px;color:#888;font-weight:600;">Montant des charges (€/mois) <span style="color:#aaa;font-weight:400;">— optionnel</span></label>
+            <label style="font-size:11px;color:#6b6b6b;font-weight:600;">Montant des charges (€/mois) <span style="color:#6b6b6b;font-weight:400;">— optionnel</span></label>
             <input id="f_charges" placeholder="ex: 150" type="number" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/>
           </div>
         </div>
-        <div><label style="font-size:11px;color:#888;font-weight:600;">Chambres</label><input id="f_rooms" placeholder="ex: 3" type="number" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
+        <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Chambres</label><input id="f_rooms" placeholder="ex: 3" type="number" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
         <!-- 🇧🇪 CERTIFICAT PEB (obligatoire en Belgique pour vente/location depuis 2008) -->
         <div id="f_peb_wrap">
-          <label style="font-size:11px;color:#888;font-weight:600;">⚡ Certificat PEB <span style="color:#aaa;font-weight:400;">— obligatoire en Belgique</span></label>
+          <label style="font-size:11px;color:#6b6b6b;font-weight:600;">⚡ Certificat PEB <span style="color:#6b6b6b;font-weight:400;">— obligatoire en Belgique</span></label>
           <select id="f_peb" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;background:#fff;">
             <option value="">— Sélectionner —</option>
             <option value="A">A — Très économe (vert foncé)</option>
@@ -1480,11 +1484,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
             <option value="unknown">Pas encore disponible</option>
             <option value="non_requis">Non requis (terrain, garage, parking…)</option>
           </select>
-          <div style="font-size:11px;color:#aaa;margin-top:4px;line-height:1.5;">
+          <div style="font-size:11px;color:#6b6b6b;margin-top:4px;line-height:1.5;">
             💡 En Belgique, l'affichage du PEB est <strong>légalement obligatoire</strong> pour toute annonce. Si vous ne l'avez pas encore, choisissez "Pas encore disponible".
           </div>
         </div>
-        <div><label style="font-size:11px;color:#888;font-weight:600;">Vous êtes</label>
+        <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Vous êtes</label>
           <div style="display:flex;gap:8px;margin-top:6px;">
             <label style="flex:1;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;cursor:pointer;font-size:13px;font-weight:600;">
               <input type="radio" name="f_agent" id="f_agent_part" value="Particulier" checked onchange="toggleAgencyName()" style="accent-color:#1b5e20;"/> 👤 Particulier
@@ -1502,30 +1506,30 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         </div>        <div style="background:#f1f8e9;border-radius:12px;padding:14px;border:1px solid #c8e6c9;">
           <div style="font-size:11px;color:#2e7d32;font-weight:800;letter-spacing:1px;margin-bottom:10px;">📞 COORDONNÉES DE CONTACT</div>
           <div style="display:flex;flex-direction:column;gap:10px;">
-            <div><label style="font-size:11px;color:#888;font-weight:600;">Téléphone</label><input id="f_phone" placeholder="ex: +32 470 12 34 56" type="tel" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;background:#fff;"/></div>
-            <div><label style="font-size:11px;color:#888;font-weight:600;">Email</label><input id="f_email" placeholder="ex: contact@email.be" type="email" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;background:#fff;"/></div>
+            <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Téléphone</label><input id="f_phone" placeholder="ex: +32 470 12 34 56" type="tel" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;background:#fff;"/></div>
+            <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Email</label><input id="f_email" placeholder="ex: contact@email.be" type="email" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;background:#fff;"/></div>
           </div>
-          <p style="font-size:10px;color:#888;margin-top:8px;">Ces informations seront visibles par les acheteurs intéressés.</p>
+          <p style="font-size:10px;color:#6b6b6b;margin-top:8px;">Ces informations seront visibles par les acheteurs intéressés.</p>
           <p id="contactError" class="hidden" style="font-size:12px;color:#e53935;font-weight:700;margin-top:8px;">⚠️ Veuillez renseigner au moins un moyen de contact (téléphone ou email).</p>
         </div>
-        <div><label style="font-size:11px;color:#888;font-weight:600;">Description</label><textarea id="f_desc" placeholder="Décrivez votre bien..." style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;min-height:80px;resize:vertical;"></textarea></div>
+        <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Description</label><textarea id="f_desc" placeholder="Décrivez votre bien..." style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;min-height:80px;resize:vertical;"></textarea></div>
         <div>
-          <label style="font-size:11px;color:#888;font-weight:600;">Photos du bien</label>
+          <label style="font-size:11px;color:#6b6b6b;font-weight:600;">Photos du bien</label>
           <div id="photoPreview" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;"></div>
           <label for="photoInput" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:10px;border:2px dashed #c8e6c9;background:#f1f8e9;color:#2e7d32;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px;">
             📷 Ajouter des photos (jusqu'à 10 gratuites)
           </label>
           <input id="photoInput" type="file" accept="image/*" multiple style="display:none;" onchange="previewPhotos(this)"/>
-          <p style="font-size:10px;color:#aaa;margin-top:4px;">JPG, PNG — 10 photos gratuites<span class="paid-only"> · 15 avec Starter (5€/mois)</span></p>
+          <p style="font-size:10px;color:#6b6b6b;margin-top:4px;">JPG, PNG — 10 photos gratuites<span class="paid-only"> · 15 avec Starter (5€/mois)</span></p>
         </div>
         <div id="videoUploadSection" class="hidden">
-          <label style="font-size:11px;color:#888;font-weight:600;">🎥 VIDÉOS — Agence Pro <span style="background:#f57f17;color:#fff;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:800;">EXCLUSIF</span></label>
+          <label style="font-size:11px;color:#6b6b6b;font-weight:600;">🎥 VIDÉOS — Agence Pro <span style="background:#b45309;color:#fff;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:800;">EXCLUSIF</span></label>
           <div id="videoPreview" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;"></div>
-          <label for="videoInput" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:10px;border:2px dashed #f57f17;background:#fff8f0;color:#f57f17;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px;">
+          <label for="videoInput" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:10px;border:2px dashed #f57f17;background:#fff8f0;color:#b45309;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px;">
             🎥 Uploader une vidéo (fichier)
           </label>
           <input id="videoInput" type="file" accept="video/*" style="display:none;" onchange="previewVideos(this)"/>
-          <p style="font-size:10px;color:#aaa;margin-top:4px;">MP4, MOV — 1 vidéo maximum par annonce</p>
+          <p style="font-size:10px;color:#6b6b6b;margin-top:4px;">MP4, MOV — 1 vidéo maximum par annonce</p>
 
           <!-- ✨ v59 : Champ URL YouTube/TikTok/Vimeo en alternative -->
           <div style="display:flex;align-items:center;gap:10px;margin:14px 0 8px;">
@@ -1534,26 +1538,26 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
             <div style="flex:1;height:1px;background:#ffe0b2;"></div>
           </div>
           <input id="f_video_url" type="url" placeholder="https://youtube.com/watch?v=... ou https://tiktok.com/@..." style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #ffe0b2;font-size:13px;display:block;background:#fff;"/>
-          <p style="font-size:10px;color:#aaa;margin-top:4px;">📺 YouTube, TikTok ou Vimeo — collez simplement le lien de la vidéo</p>
+          <p style="font-size:10px;color:#6b6b6b;margin-top:4px;">📺 YouTube, TikTok ou Vimeo — collez simplement le lien de la vidéo</p>
         </div>
           <input type="checkbox" id="f_map_consent" style="width:18px;height:18px;margin-top:1px;accent-color:#1b5e20;flex-shrink:0;"/>
           <span>
             <span style="font-size:13px;font-weight:700;color:#1a1a1a;">🗺️ Afficher mon bien sur la carte interactive</span><br/>
-            <span style="font-size:11px;color:#888;line-height:1.6;">J'accepte que la localisation approximative de mon bien (ville) soit visible sur la carte publique d'ImmoLibre. Je peux retirer mon accord à tout moment.</span>
+            <span style="font-size:11px;color:#6b6b6b;line-height:1.6;">J'accepte que la localisation approximative de mon bien (ville) soit visible sur la carte publique d'ImmoLibre. Je peux retirer mon accord à tout moment.</span>
           </span>
         </label>
         <label style="display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:12px;background:#fafff8;border-radius:10px;border:1px solid #e8f5e9;cursor:pointer;">
           <input type="checkbox" id="f_pdf_consent" style="width:18px;height:18px;margin-top:1px;accent-color:#1b5e20;flex-shrink:0;"/>
           <span>
             <span style="font-size:13px;font-weight:700;color:#1a1a1a;">📄 Autoriser l'export PDF de mon annonce</span><br/>
-            <span style="font-size:11px;color:#888;line-height:1.6;">Les visiteurs pourront télécharger une fiche PDF de votre annonce pour l'imprimer ou la partager. <strong>Aucune information de contact (téléphone, email) ne sera incluse</strong> — tout passe par ImmoLibre.</span>
+            <span style="font-size:11px;color:#6b6b6b;line-height:1.6;">Les visiteurs pourront télécharger une fiche PDF de votre annonce pour l'imprimer ou la partager. <strong>Aucune information de contact (téléphone, email) ne sera incluse</strong> — tout passe par ImmoLibre.</span>
           </span>
         </label>
         <label style="display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:12px;background:#fafff8;border-radius:10px;border:1px solid #e8f5e9;cursor:pointer;">
           <input type="checkbox" id="f_reseaux_consent" style="width:18px;height:18px;margin-top:1px;accent-color:#1b5e20;flex-shrink:0;"/>
           <span>
             <span style="font-size:13px;font-weight:700;color:#1a1a1a;">🎬 Promouvoir mon bien sur les réseaux sociaux</span><br/>
-            <span style="font-size:11px;color:#888;line-height:1.6;">J'autorise ImmoLibre à mettre en avant mon bien (photos, infos) sur ses réseaux sociaux (TikTok, Instagram...) pour lui donner plus de visibilité. Je peux retirer mon accord à tout moment.</span>
+            <span style="font-size:11px;color:#6b6b6b;line-height:1.6;">J'autorise ImmoLibre à mettre en avant mon bien (photos, infos) sur ses réseaux sociaux (TikTok, Instagram...) pour lui donner plus de visibilité. Je peux retirer mon accord à tout moment.</span>
           </span>
         </label>
       </div>
@@ -1590,7 +1594,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
       <h3 style="font-size:20px;font-weight:900;color:#1b5e20;margin-bottom:8px;">Annonce publiée !</h3>
       <p style="color:#666;font-size:13px;line-height:1.7;margin-bottom:16px;">Votre annonce est maintenant visible par des milliers de Belges.</p>
       <div style="background:#f8faf8;border-radius:12px;padding:14px;margin-bottom:16px;border:1px solid #e8f5e9;text-align:left;">
-        <div style="font-size:12px;font-weight:800;color:#888;letter-spacing:1px;margin-bottom:8px;">PROCHAINES ÉTAPES</div>
+        <div style="font-size:12px;font-weight:800;color:#6b6b6b;letter-spacing:1px;margin-bottom:8px;">PROCHAINES ÉTAPES</div>
         <div style="font-size:13px;color:#444;display:flex;flex-direction:column;gap:6px;">
           <div>✅ Votre annonce est en ligne</div>
           <div>👁 Les acheteurs peuvent déjà la voir</div>
@@ -1614,33 +1618,33 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
       <input type="hidden" id="edit_id"/>
 
       <!-- 📋 v62 : Référence externe agence (utile pour les agences Pro qui ont leur propre système de réf) -->
-      <div><label style="font-size:11px;color:#888;font-weight:600;">📋 Référence externe (CRM / agence)</label>
+      <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">📋 Référence externe (CRM / agence)</label>
         <input id="edit_agency_ref" placeholder="ex : GDN-2026-167, MARQ-A-32..." maxlength="50" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/>
-        <p style="font-size:10px;color:#aaa;margin-top:4px;">💡 Optionnel : votre référence interne pour retrouver l'annonce rapidement</p>
+        <p style="font-size:10px;color:#6b6b6b;margin-top:4px;">💡 Optionnel : votre référence interne pour retrouver l'annonce rapidement</p>
       </div>
 
-      <div><label style="font-size:11px;color:#888;font-weight:600;">Type de bien</label>
+      <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Type de bien</label>
         <select id="edit_kind" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option>Maison</option><option>Appartement</option><option>Studio</option><option>Chambre</option><option>Terrain</option><option>Garage</option><option>Chalet</option><option>Bungalow</option><option>Projet neuf</option><option>Commerce</option><option>Autre</option>
         </select>
       </div>
-      <div><label style="font-size:11px;color:#888;font-weight:600;">Ville</label><input id="edit_city" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
-      <div><label style="font-size:11px;color:#888;font-weight:600;">Code postal</label><input id="edit_zip" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
-      <div><label style="font-size:11px;color:#888;font-weight:600;">Prix</label><input id="edit_price" type="number" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
-      <div><label style="font-size:11px;color:#888;font-weight:600;">Surface (m²)</label><input id="edit_surface" type="number" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
-      <div><label style="font-size:11px;color:#888;font-weight:600;">Chambres</label><input id="edit_rooms" type="number" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
-      <div><label style="font-size:11px;color:#888;font-weight:600;">Description</label><textarea id="edit_desc" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;min-height:80px;resize:vertical;font-family:'DM Sans',sans-serif;"></textarea></div>
+      <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Ville</label><input id="edit_city" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
+      <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Code postal</label><input id="edit_zip" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
+      <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Prix</label><input id="edit_price" type="number" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
+      <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Surface (m²)</label><input id="edit_surface" type="number" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
+      <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Chambres</label><input id="edit_rooms" type="number" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
+      <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Description</label><textarea id="edit_desc" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;min-height:80px;resize:vertical;font-family:'DM Sans',sans-serif;"></textarea></div>
 
       <!-- 📞 Coordonnées contact -->
       <div style="background:#f8faf8;border-left:3px solid #1b5e20;border-radius:8px;padding:12px;margin-top:4px;">
         <div style="font-size:11px;color:#1b5e20;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">📞 Coordonnées de contact</div>
-        <div><label style="font-size:11px;color:#888;font-weight:600;">Téléphone (optionnel)</label><input id="edit_phone" type="tel" placeholder="+32 4 12 34 56 78" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
-        <div style="margin-top:8px;"><label style="font-size:11px;color:#888;font-weight:600;">Email (optionnel)</label><input id="edit_email" type="email" placeholder="contact@exemple.com" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
-        <div style="margin-top:8px;"><label style="font-size:11px;color:#888;font-weight:600;">Nom du contact / Agence (optionnel)</label><input id="edit_agent" placeholder="ex : Marie Dupont" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
+        <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Téléphone (optionnel)</label><input id="edit_phone" type="tel" placeholder="+32 4 12 34 56 78" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
+        <div style="margin-top:8px;"><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Email (optionnel)</label><input id="edit_email" type="email" placeholder="contact@exemple.com" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
+        <div style="margin-top:8px;"><label style="font-size:11px;color:#6b6b6b;font-weight:600;">Nom du contact / Agence (optionnel)</label><input id="edit_agent" placeholder="ex : Marie Dupont" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/></div>
       </div>
 
       <!-- ⚡ PEB -->
-      <div><label style="font-size:11px;color:#888;font-weight:600;">⚡ Certificat PEB</label>
+      <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">⚡ Certificat PEB</label>
         <select id="edit_peb" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="">Non renseigné</option>
           <option value="A">A — Très économe (vert foncé)</option>
@@ -1657,13 +1661,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
 
       <!-- Photos existantes -->
       <div>
-        <label style="font-size:11px;color:#888;font-weight:600;">📷 Photos actuelles</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:600;">📷 Photos actuelles</label>
         <div id="editPhotosList" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;"></div>
       </div>
 
       <!-- Ajouter de nouvelles photos -->
       <div>
-        <label style="font-size:11px;color:#888;font-weight:600;">➕ Ajouter des photos</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:600;">➕ Ajouter des photos</label>
         <label for="editPhotoInput" id="editPhotoLabel" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:10px;border:2px dashed #1b5e20;background:#f8faf8;color:#1b5e20;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px;">
           📷 Ajouter des photos
         </label>
@@ -1705,7 +1709,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
     <textarea id="reportDetail" placeholder="Détails supplémentaires (optionnel)..." style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:13px;resize:none;min-height:70px;font-family:'DM Sans',sans-serif;margin-bottom:14px;box-sizing:border-box;"></textarea>
     <div id="reportFeedback" class="hidden" style="text-align:center;font-size:13px;font-weight:700;margin-bottom:12px;"></div>
     <button onclick="submitReport()" style="width:100%;padding:14px;border-radius:12px;border:none;background:#e53935;color:#fff;font-size:14px;font-weight:800;cursor:pointer;">Envoyer le signalement</button>
-    <p style="text-align:center;font-size:11px;color:#aaa;margin-top:10px;">Les signalements abusifs peuvent entraîner la suspension du compte.</p>
+    <p style="text-align:center;font-size:11px;color:#6b6b6b;margin-top:10px;">Les signalements abusifs peuvent entraîner la suspension du compte.</p>
   </div>
 </div>
 
@@ -1725,18 +1729,18 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
     <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
       <div>
         <h3 style="font-size:20px;font-weight:900;color:#1a1a1a;">💰 Frais de notaire</h3>
-        <p style="font-size:12px;color:#888;margin-top:2px;">Estimez vos frais d'acquisition en 20 secondes</p>
+        <p style="font-size:12px;color:#6b6b6b;margin-top:2px;">Estimez vos frais d'acquisition en 20 secondes</p>
       </div>
       <button onclick="closeNotaireModal()" type="button" aria-label="Fermer" style="border:none;background:#f5f5f5;border-radius:50%;width:32px;height:32px;cursor:pointer;">✕</button>
     </div>
 
     <div id="notaireStep1" style="display:flex;flex-direction:column;gap:14px;margin-top:20px;">
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">💰 PRIX DU BIEN (€)</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">💰 PRIX DU BIEN (€)</label>
         <input id="notaire_price" type="number" placeholder="ex: 300000" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">📍 RÉGION</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">📍 RÉGION</label>
         <select id="notaire_region" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="wallonie">Wallonie</option>
           <option value="bruxelles">Bruxelles-Capitale</option>
@@ -1744,15 +1748,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         </select>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">🏡 HABITATION PROPRE ET UNIQUE ?</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">🏡 HABITATION PROPRE ET UNIQUE ?</label>
         <select id="notaire_unique" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="yes" selected>✅ Oui — résidence principale</option>
           <option value="no">❌ Non — investissement / 2e bien</option>
         </select>
-        <p style="font-size:10px;color:#aaa;margin-top:4px;">Important : détermine le taux d'enregistrement applicable</p>
+        <p style="font-size:10px;color:#6b6b6b;margin-top:4px;">Important : détermine le taux d'enregistrement applicable</p>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">🏠 TYPE DE BIEN</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">🏠 TYPE DE BIEN</label>
         <select id="notaire_type" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="existant" selected>Bien existant (ancien)</option>
           <option value="neuf">Bien neuf (&lt; 2 ans, avec TVA)</option>
@@ -1760,15 +1764,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
       </div>
 
       <div style="background:#f8faf8;border:1.5px solid #e8f5e9;border-radius:12px;padding:14px;">
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">🏦 EMPRUNT HYPOTHÉCAIRE ?</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">🏦 EMPRUNT HYPOTHÉCAIRE ?</label>
         <select id="notaire_credit" onchange="toggleCreditField()" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="yes" selected>✅ Oui, je contracte un prêt</option>
           <option value="no">❌ Non, achat au comptant</option>
         </select>
         <div id="creditAmountField" style="margin-top:12px;">
-          <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">MONTANT EMPRUNTÉ (€)</label>
+          <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">MONTANT EMPRUNTÉ (€)</label>
           <input id="notaire_creditAmount" type="number" placeholder="ex: 250000" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/>
-          <p style="font-size:10px;color:#aaa;margin-top:4px;">💡 Généralement 80-90% du prix du bien</p>
+          <p style="font-size:10px;color:#6b6b6b;margin-top:4px;">💡 Généralement 80-90% du prix du bien</p>
         </div>
       </div>
 
@@ -1793,7 +1797,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
       </div>
 
       <div style="background:#fff8e1;border:1px solid #ffe0b2;border-radius:14px;padding:14px;margin-bottom:16px;">
-        <div style="font-size:12px;font-weight:800;color:#f57f17;margin-bottom:6px;">⚠️ Important</div>
+        <div style="font-size:12px;font-weight:800;color:#b45309;margin-bottom:6px;">⚠️ Important</div>
         <div style="font-size:12px;color:#555;line-height:1.6;">
           Ces montants sont <strong>approximatifs</strong> et fournis à titre indicatif uniquement. Les frais réels varient selon votre situation personnelle (réductions, abattements, emprunt hypothécaire, etc.). <strong>ImmoLibre ne peut être tenue responsable</strong> de l'exactitude de ces estimations. Pour un calcul officiel, consultez un notaire.
         </div>
@@ -1812,14 +1816,14 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
     <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
       <div>
         <h3 style="font-size:20px;font-weight:900;color:#1a1a1a;">📊 Estimation gratuite</h3>
-        <p style="font-size:12px;color:#888;margin-top:2px;">Estimez votre bien en 30 secondes — sans inscription</p>
+        <p style="font-size:12px;color:#6b6b6b;margin-top:2px;">Estimez votre bien en 30 secondes — sans inscription</p>
       </div>
       <button onclick="closeEstimModal()" type="button" aria-label="Fermer" style="border:none;background:#f5f5f5;border-radius:50%;width:32px;height:32px;cursor:pointer;">✕</button>
     </div>
 
     <div id="estimStep1" style="display:flex;flex-direction:column;gap:14px;margin-top:20px;">
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">TYPE DE BIEN</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">TYPE DE BIEN</label>
         <select id="estim_kind" onchange="toggleEstimFields()" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="Appartement">Appartement</option>
           <option value="Maison">Maison</option>
@@ -1830,20 +1834,20 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         </select>
       </div>
       <div style="position:relative;">
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">VILLE</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">VILLE</label>
         <input id="estim_city" placeholder="ex: Bruxelles" oninput="searchCommuneEstim(this)" autocomplete="off" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/>
         <div id="estimCityDropdown" class="hidden" style="position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid #e0e0e0;border-radius:10px;margin-top:4px;max-height:200px;overflow-y:auto;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.1);"></div>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">SURFACE HABITABLE (M²)</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">SURFACE HABITABLE (M²)</label>
         <input id="estim_surface" type="number" placeholder="ex: 120" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">NOMBRE DE CHAMBRES</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">NOMBRE DE CHAMBRES</label>
         <input id="estim_rooms" type="number" placeholder="ex: 3" min="0" max="20" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">NOMBRE DE SALLES DE BAIN</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">NOMBRE DE SALLES DE BAIN</label>
         <select id="estim_bathrooms" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="1" selected>1 salle de bain</option>
           <option value="2">2 salles de bain</option>
@@ -1852,7 +1856,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         </select>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">NOMBRE DE FAÇADES</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">NOMBRE DE FAÇADES</label>
         <select id="estim_facades" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="2">2 façades (maison mitoyenne)</option>
           <option value="3" selected>3 façades (semi-mitoyenne)</option>
@@ -1860,7 +1864,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         </select>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">PARKING / GARAGE</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">PARKING / GARAGE</label>
         <select id="estim_parking" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="none">Aucun</option>
           <option value="exterior" selected>Parking extérieur</option>
@@ -1869,7 +1873,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         </select>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">JARDIN / TERRASSE</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">JARDIN / TERRASSE</label>
         <select id="estim_jardin" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="none">Aucun</option>
           <option value="terrace" selected>Terrasse / balcon</option>
@@ -1878,7 +1882,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         </select>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">PEB (performance énergétique)</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">PEB (performance énergétique)</label>
         <select id="estim_peb" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="A">A — Excellent</option>
           <option value="B">B — Très bon</option>
@@ -1891,7 +1895,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         </select>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">ANNÉE DE CONSTRUCTION</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">ANNÉE DE CONSTRUCTION</label>
         <select id="estim_year" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="ancien">Avant 1950 (charme ancien)</option>
           <option value="1950">1950 - 2000</option>
@@ -1900,11 +1904,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         </select>
       </div>
       <div id="terrainField">
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">SURFACE DU TERRAIN (M²) — maisons</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">SURFACE DU TERRAIN (M²) — maisons</label>
         <input id="estim_terrain" type="number" placeholder="ex: 500 (laisser vide si appartement)" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/>
       </div>
       <div id="etageField">
-        <label id="etageLabel" style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">ÉTAGE — appartements</label>
+        <label id="etageLabel" style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">ÉTAGE — appartements</label>
         <select id="estim_etage" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="rdc">Rez-de-chaussée</option>
           <option value="low" selected>1er - 3e étage</option>
@@ -1913,7 +1917,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         </select>
       </div>
       <div id="nbEtagesField" class="hidden">
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">NOMBRE D'ÉTAGES — maisons</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">NOMBRE D'ÉTAGES — maisons</label>
         <select id="estim_nbetages" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="1">Plain-pied (rez uniquement)</option>
           <option value="2" selected>Rez + 1 étage</option>
@@ -1922,14 +1926,14 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         </select>
       </div>
       <div id="ascenseurField">
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">ASCENSEUR — appartements</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">ASCENSEUR — appartements</label>
         <select id="estim_ascenseur" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="yes" selected>✅ Oui</option>
           <option value="no">❌ Non</option>
         </select>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">CAVE / GRENIER / BUANDERIE</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">CAVE / GRENIER / BUANDERIE</label>
         <select id="estim_cave" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="none">Aucun</option>
           <option value="one" selected>Un des trois</option>
@@ -1937,7 +1941,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         </select>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">CUISINE ÉQUIPÉE</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">CUISINE ÉQUIPÉE</label>
         <select id="estim_kitchen" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="yes" selected>✅ Oui, équipée</option>
           <option value="partial">Partiellement équipée</option>
@@ -1945,21 +1949,21 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         </select>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">🏊 PISCINE</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">🏊 PISCINE</label>
         <select id="estim_pool" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="no" selected>Non</option>
           <option value="yes">✅ Oui</option>
         </select>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">☀️ PANNEAUX SOLAIRES</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">☀️ PANNEAUX SOLAIRES</label>
         <select id="estim_solar" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="no" selected>Non</option>
           <option value="yes">✅ Oui</option>
         </select>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:700;letter-spacing:1px;">ÉTAT DU BIEN</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:700;letter-spacing:1px;">ÉTAT DU BIEN</label>
         <select id="estim_etat" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option value="neuf">✨ Neuf / Rénové</option>
           <option value="bon" selected>👍 Bon état</option>
@@ -1979,11 +1983,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         <div style="font-size:12px;color:#2e7d32;font-weight:700;letter-spacing:2px;margin-bottom:8px;">VALEUR ESTIMÉE</div>
         <div id="estimResult" style="font-size:32px;font-weight:900;color:#1b5e20;line-height:1;margin-bottom:8px;"></div>
         <div id="estimRange" style="font-size:13px;color:#555;font-weight:600;"></div>
-        <div id="estimPerM2" style="font-size:12px;color:#888;margin-top:8px;"></div>
+        <div id="estimPerM2" style="font-size:12px;color:#6b6b6b;margin-top:8px;"></div>
       </div>
 
       <div style="background:#fff8e1;border:1px solid #ffe0b2;border-radius:14px;padding:16px;margin-bottom:16px;">
-        <div style="font-size:13px;font-weight:800;color:#f57f17;margin-bottom:8px;">💡 Économisez des milliers d'euros</div>
+        <div style="font-size:13px;font-weight:800;color:#b45309;margin-bottom:8px;">💡 Économisez des milliers d'euros</div>
         <div id="estimSavings" style="font-size:13px;color:#555;line-height:1.7;"></div>
       </div>
 
@@ -1996,7 +2000,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         </button>
       </div>
 
-      <p style="font-size:10px;color:#aaa;text-align:center;margin-top:16px;line-height:1.6;">
+      <p style="font-size:10px;color:#6b6b6b;text-align:center;margin-top:16px;line-height:1.6;">
         Estimation indicative basée sur les prix moyens du marché belge. Pour une estimation précise, consultez un professionnel.
       </p>
     </div>
@@ -2009,7 +2013,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
     <div style="display:flex;justify-content:space-between;margin-bottom:20px;">
       <div>
         <h3 style="font-size:18px;font-weight:900;color:#1a1a1a;">✉️ Nous contacter</h3>
-        <p style="font-size:12px;color:#888;margin-top:2px;">Nous répondons sous 24h</p>
+        <p style="font-size:12px;color:#6b6b6b;margin-top:2px;">Nous répondons sous 24h</p>
       </div>
       <button onclick="closeContactModal()" type="button" aria-label="Fermer" style="border:none;background:#f5f5f5;border-radius:50%;width:32px;height:32px;cursor:pointer;">✕</button>
     </div>
@@ -2018,7 +2022,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
       <span style="font-size:20px;">📧</span>
       <div>
         <div style="font-size:12px;font-weight:700;color:#2e7d32;">contact@immolibre.be</div>
-        <div style="font-size:11px;color:#888;">Vous pouvez aussi nous écrire directement</div>
+        <div style="font-size:11px;color:#6b6b6b;">Vous pouvez aussi nous écrire directement</div>
       </div>
     </div>
 
@@ -2030,15 +2034,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
 
     <div id="contactForm" style="display:flex;flex-direction:column;gap:12px;">
       <div>
-        <label style="font-size:11px;color:#888;font-weight:600;">VOTRE NOM *</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:600;">VOTRE NOM *</label>
         <input id="contact_nom" placeholder="ex: Jean Dupont" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:600;">VOTRE EMAIL *</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:600;">VOTRE EMAIL *</label>
         <input id="contact_email" type="email" placeholder="votre@email.be" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:600;">SUJET</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:600;">SUJET</label>
         <select id="contact_sujet" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;">
           <option>Question générale</option>
           <option>Problème avec une annonce</option>
@@ -2049,13 +2053,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
         </select>
       </div>
       <div>
-        <label style="font-size:11px;color:#888;font-weight:600;">VOTRE MESSAGE *</label>
+        <label style="font-size:11px;color:#6b6b6b;font-weight:600;">VOTRE MESSAGE *</label>
         <textarea id="contact_message" placeholder="Décrivez votre demande..." style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;min-height:100px;resize:vertical;font-family:'DM Sans',sans-serif;"></textarea>
       </div>
     </div>
 
     <button id="contactSendBtn" onclick="submitContact()" style="width:100%;padding:16px;border-radius:12px;border:none;background:#1b5e20;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:16px;">📨 Envoyer le message</button>
-    <p style="text-align:center;font-size:11px;color:#aaa;margin-top:10px;">Vos données ne sont utilisées que pour répondre à votre demande 🔒</p>
+    <p style="text-align:center;font-size:11px;color:#6b6b6b;margin-top:10px;">Vos données ne sont utilisées que pour répondre à votre demande 🔒</p>
   </div>
 </div>
 
@@ -2067,13 +2071,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
       <button onclick="closeAdminLogin()" type="button" aria-label="Fermer" style="border:none;background:#f5f5f5;border-radius:50%;width:32px;height:32px;cursor:pointer;">✕</button>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px;">
-      <div><label style="font-size:11px;color:#888;font-weight:600;">EMAIL</label>
+      <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">EMAIL</label>
         <input id="adminUser" type="email" autocomplete="email" placeholder="votre.email@exemple.com" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/>
       </div>
-      <div><label style="font-size:11px;color:#888;font-weight:600;">MOT DE PASSE</label>
+      <div><label style="font-size:11px;color:#6b6b6b;font-weight:600;">MOT DE PASSE</label>
         <div style="position:relative;">
           <input id="adminPass" type="password" placeholder="Mot de passe" style="width:100%;padding:12px 44px 12px 14px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:14px;margin-top:4px;display:block;"/>
-          <button type="button" onclick="toggleAdminPass()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px;color:#888;" id="adminEyeBtn">👁️</button>
+          <button type="button" onclick="toggleAdminPass()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px;color:#6b6b6b;" id="adminEyeBtn">👁️</button>
         </div>
       </div>
       <div id="adminLoginError" class="hidden" style="background:#ffebee;border:1px solid #ffcdd2;border-radius:10px;padding:12px;font-size:13px;color:#c62828;font-weight:600;"></div>
@@ -2087,7 +2091,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
     <div>
       <h2 style="font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:#1b5e20;">⚙️ Panneau Admin</h2>
-      <p style="font-size:13px;color:#888;">ImmoLibre — Gestion du site</p>
+      <p style="font-size:13px;color:#6b6b6b;">ImmoLibre — Gestion du site</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button onclick="envoyerIndexNow(true)" style="padding:8px 16px;border-radius:10px;border:1.5px solid #0078d4;background:transparent;color:#0078d4;font-size:12px;font-weight:700;cursor:pointer;">📡 Prévenir Bing</button>
@@ -2142,7 +2146,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
       <button onclick="loadAdminAnnonces()" style="padding:10px 16px;border-radius:10px;border:none;background:#1b5e20;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">🔄</button>
     </div>
     <div style="margin-bottom:12px;">
-      <button id="adminFilterNoPhotoBtn" onclick="toggleAdminNoPhotoFilter()" style="padding:8px 14px;border-radius:20px;border:1.5px solid #e0e0e0;background:#fff;color:#888;font-size:12px;font-weight:700;cursor:pointer;">📸 Sans photo uniquement</button>
+      <button id="adminFilterNoPhotoBtn" onclick="toggleAdminNoPhotoFilter()" style="padding:8px 14px;border-radius:20px;border:1.5px solid #e0e0e0;background:#fff;color:#6b6b6b;font-size:12px;font-weight:700;cursor:pointer;">📸 Sans photo uniquement</button>
     </div>
     <div id="adminAnnoncesList"></div>
   </div>
@@ -2164,7 +2168,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
   <!-- AGENCES -->
   <div id="adminAgences" class="hidden">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <p style="font-size:13px;color:#888;">Qui publie quoi — vos agences partenaires</p>
+      <p style="font-size:13px;color:#6b6b6b;">Qui publie quoi — vos agences partenaires</p>
       <button onclick="loadAdminAgences()" style="padding:10px 16px;border-radius:10px;border:none;background:#1b5e20;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">🔄</button>
     </div>
     <div id="adminAgencesList"></div>
@@ -3871,9 +3875,9 @@ function renderPage(){
         <div style="padding:60px 20px;text-align:center;">
           <div style="font-size:64px;margin-bottom:16px;">🏡</div>
           <h3 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:#1b5e20;margin-bottom:8px;">Soyez le premier à publier !</h3>
-          <p style="color:#888;font-size:14px;line-height:1.7;max-width:340px;margin:0 auto 24px;">ImmoLibre vient d'ouvrir. Publiez votre bien gratuitement et soyez vu par des milliers de Belges dès le lancement !</p>
+          <p style="color:#6b6b6b;font-size:14px;line-height:1.7;max-width:340px;margin:0 auto 24px;">ImmoLibre vient d'ouvrir. Publiez votre bien gratuitement et soyez vu par des milliers de Belges dès le lancement !</p>
           <button onclick="openPostModal()" style="display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:14px;border:none;background:#1b5e20;color:#fff;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 6px 20px rgba(27,94,32,.3);">🏡 Publier mon annonce — c'est GRATUIT</button>
-          <div style="margin-top:16px;font-size:12px;color:#aaa;">0€ de commission · Visible toute la Belgique</div>
+          <div style="margin-top:16px;font-size:12px;color:#6b6b6b;">0€ de commission · Visible toute la Belgique</div>
         </div>`;
     }
     renderPagination(0,0);
@@ -3898,7 +3902,7 @@ function renderPage(){
       ? `<div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);background:rgba(198,40,40,.92);color:#fff;font-weight:900;font-size:22px;padding:8px 24px;border-radius:8px;letter-spacing:3px;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;">${status === 'vendu' ? 'VENDU' : 'LOUÉ'}</div>`
       : '';
     return `
-    <div class="card${l.boosted?" boosted":""}" style="${cardExtraStyle}" onclick="openModal(${+l.id||0})">
+    <div class="card${l.boosted?" boosted":""}" style="${cardExtraStyle}" role="link" tabindex="0" aria-label="${esc((l.kind||'Bien')+(l.type==='location'?' à louer':' à vendre')+' à '+(l.city||'')+(l.price?', '+formatPrice(+l.price,l.type):''))}" onclick="openModal(${+l.id||0})">
       ${l.boosted?`<div style="background:linear-gradient(135deg,#f57f17,#ff9800);color:#fff;text-align:center;font-size:11px;font-weight:800;padding:5px;letter-spacing:1px;">⚡ ANNONCE BOOSTÉE</div>`:""}
       <div style="height:${l.boosted?140:160}px;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);display:flex;align-items:center;justify-content:center;position:relative;font-size:64px;">
         ${l.img&&String(l.img).startsWith('http') ? `<img src="${escUrl(l.img)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.innerHTML+='🏠'"/>` : (esc(l.img)||'🏠')}
@@ -3926,7 +3930,7 @@ function renderPage(){
           <div><div style="font-weight:800;font-size:15px;color:#1a1a1a;">${esc(l.kind)}</div><div style="color:#666;font-size:12px;margin-top:1px;">📍 ${paysFlag(l.pays)} ${esc(l.city)} ${esc(l.zip)} <span style="color:#bbb;font-size:10px;">· Réf. #${+l.id||''}</span></div></div>
           <div style="text-align:right;">
             <div style="font-weight:900;font-size:16px;color:#1b5e20;">${formatPrice(l.price,l.type)}</div>
-            ${l.type==='location'?(l.charges_incluses?`<div style="font-size:10px;color:#2e7d32;font-weight:700;">✅ Charges incluses</div>`:(l.charges>0?`<div style="font-size:10px;color:#f57f17;font-weight:700;">+ ${+l.charges||0}€ charges</div>`:`<div style="font-size:10px;color:#888;">Charges en sus</div>`)):''}
+            ${l.type==='location'?(l.charges_incluses?`<div style="font-size:10px;color:#2e7d32;font-weight:700;">✅ Charges incluses</div>`:(l.charges>0?`<div style="font-size:10px;color:#b45309;font-weight:700;">+ ${+l.charges||0}€ charges</div>`:`<div style="font-size:10px;color:#6b6b6b;">Charges en sus</div>`)):''}
           </div>
         </div>
         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
@@ -3934,7 +3938,7 @@ function renderPage(){
           ${+l.surface>0?`<span class="tag">🏠 ${+l.surface} m²</span>`:""}
           ${l.terrain>0?`<span class="tag">🌿 ${+l.terrain} m²</span>`:""}
           ${l.peb && PEB_INFO[l.peb] ? `<span style="padding:4px 8px;border-radius:20px;background:${PEB_INFO[l.peb].color};color:#fff;font-size:10px;font-weight:900;letter-spacing:.5px;">⚡ PEB ${PEB_INFO[l.peb].label}</span>` : ""}
-          ${l.videos&&l.videos.length>0?`<span style="padding:4px 10px;border-radius:20px;background:#fff8f0;color:#f57f17;font-size:11px;font-weight:700;border:1px solid #ffe0b2;">📹 Vidéo</span>`:""}
+          ${l.videos&&l.videos.length>0?`<span style="padding:4px 10px;border-radius:20px;background:#fff8f0;color:#b45309;font-size:11px;font-weight:700;border:1px solid #ffe0b2;">📹 Vidéo</span>`:""}
           ${l._distance!=null?`<span style="padding:4px 10px;border-radius:20px;background:#e8f5e9;color:#1b5e20;font-size:11px;font-weight:700;border:1px solid #c8e6c9;">📍 ${l._distance<1?Math.round(l._distance*1000)+' m':l._distance.toFixed(1)+' km'}</span>`:""}
           ${autoTagsHtml(l, 2)}
         </div>
@@ -4000,7 +4004,7 @@ function renderPagination(page, total){
 
   for(const item of buildPageList(page, total)){
     if(item === '…'){
-      html+=`<span style="width:24px;text-align:center;color:#aaa;font-weight:700;user-select:none;">…</span>`;
+      html+=`<span style="width:24px;text-align:center;color:#6b6b6b;font-weight:700;user-select:none;">…</span>`;
     } else {
       html+=`<button onclick="goPage(${item})" ${item===page?'aria-current="page"':''} style="min-width:36px;height:36px;padding:0 6px;border-radius:10px;border:1.5px solid ${item===page?"#1b5e20":"#e0e0e0"};background:${item===page?"#1b5e20":"#fff"};color:${item===page?"#fff":"#444"};font-weight:700;cursor:pointer;">${item}</button>`;
     }
@@ -4008,7 +4012,7 @@ function renderPagination(page, total){
 
   html+=`<button onclick="goPage(${page+1})" ${page===total?"disabled":""} aria-label="Page suivante" style="${arrowStyle(page===total,true)}"><span class="pg-label">Suivant </span>→</button>`;
   html+=`</div>`;
-  html+=`<div style="text-align:center;color:#888;font-size:12px;margin:-14px 0 20px;">Page ${page} sur ${total}</div>`;
+  html+=`<div style="text-align:center;color:#6b6b6b;font-size:12px;margin:-14px 0 20px;">Page ${page} sur ${total}</div>`;
   el.innerHTML=html;
 }
 
@@ -4139,9 +4143,9 @@ function openModalWithListing(l){
     if(l.charges_incluses){
       priceEl.innerHTML = esc(formatPrice(l.price,l.type)) + ' <span style="font-size:13px;color:#2e7d32;font-weight:700;background:#e8f5e9;padding:3px 10px;border-radius:20px;">✅ Charges incluses</span>';
     } else if(l.charges>0){
-      priceEl.innerHTML = esc(formatPrice(l.price,l.type)) + ' <span style="font-size:13px;color:#f57f17;font-weight:700;background:#fff8e1;padding:3px 10px;border-radius:20px;">+ '+(+l.charges||0)+'€ charges</span>';
+      priceEl.innerHTML = esc(formatPrice(l.price,l.type)) + ' <span style="font-size:13px;color:#b45309;font-weight:700;background:#fff8e1;padding:3px 10px;border-radius:20px;">+ '+(+l.charges||0)+'€ charges</span>';
     } else {
-      priceEl.innerHTML = esc(formatPrice(l.price,l.type)) + ' <span style="font-size:12px;color:#888;font-weight:600;">Charges en sus</span>';
+      priceEl.innerHTML = esc(formatPrice(l.price,l.type)) + ' <span style="font-size:12px;color:#6b6b6b;font-weight:600;">Charges en sus</span>';
     }
   }
   document.getElementById("modalDesc").textContent=l.desc;
@@ -4151,12 +4155,12 @@ function openModalWithListing(l){
   if(!l._contactLoaded){
     ensureListingContact(l).then(()=>{ if(currentModalId==l.id) renderModalContact(l); });
   }
-  document.getElementById("modalBadges").innerHTML=`<span style="padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;background:${l.type==="vente"?"#1b5e20":"#0d47a1"};color:#fff;">${esc(String(l.type||'').toUpperCase())}</span>${badgeHtml(l.badge)}${l.boosted?'<span style="padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;background:#f57f17;color:#fff;">⚡ BOOSTÉE</span>':""}`;
+  document.getElementById("modalBadges").innerHTML=`<span style="padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;background:${l.type==="vente"?"#1b5e20":"#0d47a1"};color:#fff;">${esc(String(l.type||'').toUpperCase())}</span>${badgeHtml(l.badge)}${l.boosted?'<span style="padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;background:#b45309;color:#fff;">⚡ BOOSTÉE</span>':""}`;
   const stats=[];
-  if(l.rooms>0)stats.push(`<div style="flex:1;background:#f8faf8;border-radius:12px;padding:12px;text-align:center;border:1px solid #e8f5e9;"><span style="display:block;font-weight:900;font-size:20px;color:#1b5e20;">${l.rooms}</span><span style="display:block;font-size:10px;color:#888;margin-top:2px;">Chambres</span></div>`);
-  if(+l.surface>0)stats.push(`<div style="flex:1;background:#f8faf8;border-radius:12px;padding:12px;text-align:center;border:1px solid #e8f5e9;"><span style="display:block;font-weight:900;font-size:20px;color:#1b5e20;">${l.surface}</span><span style="display:block;font-size:10px;color:#888;margin-top:2px;">m² habitables</span></div>`);
-  if(l.terrain>0)stats.push(`<div style="flex:1;background:#f8faf8;border-radius:12px;padding:12px;text-align:center;border:1px solid #e8f5e9;"><span style="display:block;font-weight:900;font-size:20px;color:#2e7d32;">${l.terrain}</span><span style="display:block;font-size:10px;color:#888;margin-top:2px;">m² terrain</span></div>`);
-  if(l.type==="vente"&&l.surface>0)stats.push(`<div style="flex:1;background:#f8faf8;border-radius:12px;padding:12px;text-align:center;border:1px solid #e8f5e9;"><span style="display:block;font-weight:900;font-size:20px;color:#1b5e20;">${Math.round(l.price/l.surface).toLocaleString()}</span><span style="display:block;font-size:10px;color:#888;margin-top:2px;">€/m²</span></div>`);
+  if(l.rooms>0)stats.push(`<div style="flex:1;background:#f8faf8;border-radius:12px;padding:12px;text-align:center;border:1px solid #e8f5e9;"><span style="display:block;font-weight:900;font-size:20px;color:#1b5e20;">${l.rooms}</span><span style="display:block;font-size:10px;color:#6b6b6b;margin-top:2px;">Chambres</span></div>`);
+  if(+l.surface>0)stats.push(`<div style="flex:1;background:#f8faf8;border-radius:12px;padding:12px;text-align:center;border:1px solid #e8f5e9;"><span style="display:block;font-weight:900;font-size:20px;color:#1b5e20;">${l.surface}</span><span style="display:block;font-size:10px;color:#6b6b6b;margin-top:2px;">m² habitables</span></div>`);
+  if(l.terrain>0)stats.push(`<div style="flex:1;background:#f8faf8;border-radius:12px;padding:12px;text-align:center;border:1px solid #e8f5e9;"><span style="display:block;font-weight:900;font-size:20px;color:#2e7d32;">${l.terrain}</span><span style="display:block;font-size:10px;color:#6b6b6b;margin-top:2px;">m² terrain</span></div>`);
+  if(l.type==="vente"&&l.surface>0)stats.push(`<div style="flex:1;background:#f8faf8;border-radius:12px;padding:12px;text-align:center;border:1px solid #e8f5e9;"><span style="display:block;font-weight:900;font-size:20px;color:#1b5e20;">${Math.round(l.price/l.surface).toLocaleString()}</span><span style="display:block;font-size:10px;color:#6b6b6b;margin-top:2px;">€/m²</span></div>`);
   document.getElementById("modalStats").innerHTML=stats.join("");
   // ⚡ Affichage du certificat PEB (légalement obligatoire en Belgique)
   renderPebBadge(l);
@@ -4193,7 +4197,7 @@ function openModalWithListing(l){
   if(verifiedEl){
     verifiedEl.innerHTML = l.user_id
       ? `<div style="display:flex;align-items:center;gap:6px;padding:8px 14px;background:#e8f5e9;border-radius:10px;border:1px solid #c8e6c9;"><span style="font-size:14px;">✅</span><span style="font-size:12px;font-weight:700;color:#2e7d32;">Annonce publiée par un membre vérifié ImmoLibre</span></div>`
-      : `<div style="display:flex;align-items:center;gap:6px;padding:8px 14px;background:#fff8e1;border-radius:10px;border:1px solid #ffe082;"><span style="font-size:14px;">⚠️</span><span style="font-size:12px;font-weight:700;color:#f57f17;">Annonce non vérifiée — restez vigilant</span></div>`;
+      : `<div style="display:flex;align-items:center;gap:6px;padding:8px 14px;background:#fff8e1;border-radius:10px;border:1px solid #ffe082;"><span style="font-size:14px;">⚠️</span><span style="font-size:12px;font-weight:700;color:#b45309;">Annonce non vérifiée — restez vigilant</span></div>`;
   }
 }
 function closeModal(){
@@ -4424,7 +4428,7 @@ function showLoginRequiredModal(){
         </div>
         <button onclick="closeLoginRequiredModal();showPage('compte');switchAuthTab('register');" style="width:100%;padding:14px;border-radius:12px;border:none;background:#1b5e20;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-bottom:10px;">🚀 Créer mon compte gratuit</button>
         <button onclick="closeLoginRequiredModal();showPage('compte');switchAuthTab('login');" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid #1b5e20;background:#fff;color:#1b5e20;font-size:14px;font-weight:700;cursor:pointer;">J'ai déjà un compte — Me connecter</button>
-        <div style="margin-top:14px;font-size:11px;color:#aaa;">100% gratuit · Aucune carte bancaire requise</div>
+        <div style="margin-top:14px;font-size:11px;color:#6b6b6b;">100% gratuit · Aucune carte bancaire requise</div>
       </div>
     `;
     document.body.appendChild(m);
@@ -4997,11 +5001,11 @@ async function handleCsvFile(event){
     document.getElementById("csvPreview").innerHTML = parsed.slice(0, 50).map((r, i) => `
       <div style="padding:8px 10px;border-bottom:1px solid #f0f0f0;font-size:12px;">
         <div style="font-weight:700;color:#1a1a1a;">${esc(r.kind)} — ${esc(r.city)} ${esc(r.zip)}</div>
-        <div style="color:#888;font-size:11px;">${esc(r.type)} · ${r.price.toLocaleString('fr-BE')} € · ${r.surface}m² · ${r.rooms} ch.</div>
+        <div style="color:#6b6b6b;font-size:11px;">${esc(r.type)} · ${r.price.toLocaleString('fr-BE')} € · ${r.surface}m² · ${r.rooms} ch.</div>
       </div>
     `).join('');
     if(parsed.length > 50){
-      document.getElementById("csvPreview").innerHTML += `<div style="text-align:center;padding:8px;font-size:11px;color:#888;font-style:italic;">… et ${parsed.length - 50} autres</div>`;
+      document.getElementById("csvPreview").innerHTML += `<div style="text-align:center;padding:8px;font-size:11px;color:#6b6b6b;font-style:italic;">… et ${parsed.length - 50} autres</div>`;
     }
     const errEl = document.getElementById("csvErrors");
     if(errors.length > 0){
@@ -5267,7 +5271,7 @@ function renderUrlPreviewBox(){
           </div>
         `).join("")}
        </div>`
-    : `<div style="color:#aaa;font-size:12px;margin-top:8px;">⚠️ Aucune photo (toutes supprimées ou aucune extraite)</div>`;
+    : `<div style="color:#6b6b6b;font-size:12px;margin-top:8px;">⚠️ Aucune photo (toutes supprimées ou aucune extraite)</div>`;
 
   const transactionLabel = listing.transaction === "vente" ? "🏠 Vente" : "🔑 Location";
   const priceLabel = listing.price
@@ -5293,7 +5297,7 @@ function renderUrlPreviewBox(){
     </div>
     ${listing.description ? `<div style="font-size:11px;color:#666;margin-top:10px;line-height:1.5;max-height:60px;overflow:hidden;">${esc(listing.description.slice(0, 200))}${listing.description.length > 200 ? "…" : ""}</div>` : ""}
     ${contactHtml}
-    <div style="font-size:11px;color:#888;margin-top:10px;">📷 ${photoCount} photo${photoCount > 1 ? "s" : ""} ${photoCount > 0 ? "<span style='color:#aaa;'>(cliquez ✕ pour retirer)</span>" : ""}</div>
+    <div style="font-size:11px;color:#6b6b6b;margin-top:10px;">📷 ${photoCount} photo${photoCount > 1 ? "s" : ""} ${photoCount > 0 ? "<span style='color:#6b6b6b;'>(cliquez ✕ pour retirer)</span>" : ""}</div>
     ${photosHtml}
   `;
 }
@@ -5543,7 +5547,7 @@ async function renderFavoris(){
   if(items.length===0){grid.innerHTML="";empty.classList.remove("hidden");return;}
   empty.classList.add("hidden");
   grid.innerHTML=items.map((l)=>`
-    <div class="card${l.boosted?" boosted":""}" onclick="openModal(${l.id})">
+    <div class="card${l.boosted?" boosted":""}" role="link" tabindex="0" aria-label="${esc((l.kind||'Bien')+(l.type==='location'?' à louer':' à vendre')+' à '+(l.city||'')+(l.price?', '+formatPrice(+l.price,l.type):''))}" onclick="openModal(${l.id})">
       <div style="height:160px;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);display:flex;align-items:center;justify-content:center;position:relative;font-size:64px;">
         ${l.img&&String(l.img).startsWith('http')?`<img src="${escUrl(l.img)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'"/>`:(esc(l.img)||'🏠')}
         <div style="position:absolute;top:12px;left:12px;">
@@ -5697,7 +5701,7 @@ async function refreshMapMarkers(){
       iconAnchor:[0,0]
     });
     L.marker(jitter,{icon}).addTo(leafletMap)
-      .bindPopup(`<div style="min-width:160px;"><strong>${esc(l.kind)} — ${esc(l.city)}</strong><br/>${formatPrice(l.price,l.type)}<br/><span style="font-size:11px;color:#888;">${[l.rooms>0?esc(l.rooms)+' ch.':'', +l.surface>0?esc(l.surface)+' m²':''].filter(Boolean).join(' · ')}</span><br/><button onclick="closeMapPopupAndOpen(${Number(l.id)})" style="margin-top:8px;padding:6px 12px;border-radius:8px;border:none;background:#1b5e20;color:#fff;font-size:12px;font-weight:700;cursor:pointer;width:100%;">Voir l'annonce</button></div>`);
+      .bindPopup(`<div style="min-width:160px;"><strong>${esc(l.kind)} — ${esc(l.city)}</strong><br/>${formatPrice(l.price,l.type)}<br/><span style="font-size:11px;color:#6b6b6b;">${[l.rooms>0?esc(l.rooms)+' ch.':'', +l.surface>0?esc(l.surface)+' m²':''].filter(Boolean).join(' · ')}</span><br/><button onclick="closeMapPopupAndOpen(${Number(l.id)})" style="margin-top:8px;padding:6px 12px;border-radius:8px;border:none;background:#1b5e20;color:#fff;font-size:12px;font-weight:700;cursor:pointer;width:100%;">Voir l'annonce</button></div>`);
   });
 }
 
@@ -6015,7 +6019,7 @@ function renderMsgArea(){
         `:''}
         <textarea id="msgText" placeholder="Bonjour, je suis intéressé par votre bien..." style="width:100%;padding:10px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:13px;resize:none;min-height:80px;font-family:'DM Sans',sans-serif;box-sizing:border-box;"></textarea>
         <button onclick="sendFirstMessage()" style="width:100%;padding:12px;border-radius:10px;border:none;background:#1b5e20;color:#fff;font-weight:800;font-size:13px;cursor:pointer;margin-top:8px;">Envoyer le message</button>
-        ${isGuest?`<div style="font-size:11px;color:#888;margin-top:8px;text-align:center;">🔒 Pas besoin de créer un compte. Le vendeur vous répondra par email.</div>`:''}
+        ${isGuest?`<div style="font-size:11px;color:#6b6b6b;margin-top:8px;text-align:center;">🔒 Pas besoin de créer un compte. Le vendeur vous répondra par email.</div>`:''}
         <div id="msgFeedback" class="hidden" style="text-align:center;font-size:12px;font-weight:700;margin-top:8px;"></div>
       </div>
     </div>`;
@@ -6087,7 +6091,7 @@ async function loadConversations(){
   // où un compte dépassera ce volume, est de paginer par conversation.
   const {data}=await sbClient.from('messages').select('*').or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order('created_at',{ascending:false}).limit(800);
   const el=document.getElementById("convList");
-  if(!data||data.length===0){el.innerHTML=`<div style="text-align:center;padding:40px 20px;color:#aaa;"><div style="font-size:40px;margin-bottom:10px;">✉️</div><div style="font-weight:700;">Aucun message pour l'instant</div></div>`;return;}
+  if(!data||data.length===0){el.innerHTML=`<div style="text-align:center;padding:40px 20px;color:#6b6b6b;"><div style="font-size:40px;margin-bottom:10px;">✉️</div><div style="font-weight:700;">Aucun message pour l'instant</div></div>`;return;}
   const convMap={};
   data.forEach(m=>{
     // Pour les messages d'invités (sender_id null), grouper par guest_email
@@ -6115,7 +6119,7 @@ async function loadConversations(){
     const date=new Date(last.created_at).toLocaleDateString('fr-BE',{day:'numeric',month:'short'});
     const senderLabel=conv.isGuest?`👤 ${esc(conv.guest_name||'Visiteur')} (${esc(conv.guest_email)})`:'';
     return`<div class="conv-row" data-annonce="${esc(conv.annonce_id)}" data-other="${esc(conv.other_id)}" style="background:#fff;border-radius:14px;padding:14px 16px;border:1.5px solid ${conv.unread>0?'#c8e6c9':'#e0e0e0'};cursor:pointer;margin-bottom:10px;">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;gap:8px;"><div style="font-weight:800;font-size:13px;">🏠 ${title} <span style="display:inline-block;background:#e8f5e9;color:#1b5e20;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:800;vertical-align:middle;white-space:nowrap;">#${esc(conv.annonce_id)}</span></div><div style="font-size:11px;color:#aaa;white-space:nowrap;">${date}</div></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;gap:8px;"><div style="font-weight:800;font-size:13px;">🏠 ${title} <span style="display:inline-block;background:#e8f5e9;color:#1b5e20;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:800;vertical-align:middle;white-space:nowrap;">#${esc(conv.annonce_id)}</span></div><div style="font-size:11px;color:#6b6b6b;white-space:nowrap;">${date}</div></div>
       ${senderLabel?`<div style="font-size:11px;color:#1b5e20;font-weight:700;margin-bottom:4px;">${senderLabel}</div>`:''}
       <div style="font-size:12px;color:#666;">${preview}</div>
       ${conv.unread>0?`<span style="display:inline-block;margin-top:6px;background:#e53935;color:#fff;border-radius:20px;padding:2px 8px;font-size:10px;font-weight:800;">${conv.unread} nouveau${conv.unread>1?'x':''}</span>`:''}
@@ -6228,7 +6232,7 @@ async function loadMyAnnonces(){
   if(!currentUser) return;
   const {data}=await sbClient.from('annonces').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});
   const el=document.getElementById("myAnnoncesList");
-  if(!data||data.length===0){el.innerHTML=`<div style="text-align:center;padding:40px 20px;color:#aaa;"><div style="font-size:40px;margin-bottom:10px;">🏠</div><div style="font-weight:700;">Aucune annonce publiée</div><button onclick="openPostModal()" style="margin-top:14px;padding:10px 20px;border-radius:10px;border:none;background:#1b5e20;color:#fff;font-weight:700;cursor:pointer;">Publier une annonce</button></div>`;return;}
+  if(!data||data.length===0){el.innerHTML=`<div style="text-align:center;padding:40px 20px;color:#6b6b6b;"><div style="font-size:40px;margin-bottom:10px;">🏠</div><div style="font-weight:700;">Aucune annonce publiée</div><button onclick="openPostModal()" style="margin-top:14px;padding:10px 20px;border-radius:10px;border:none;background:#1b5e20;color:#fff;font-weight:700;cursor:pointer;">Publier une annonce</button></div>`;return;}
 
   // 🎯 BANNIÈRE PROMO BOOST — Si l'utilisateur a au moins 1 annonce non-boostée
   const hasNonBoosted = data.some(a => !a.boosted);
@@ -6282,8 +6286,8 @@ async function loadMyAnnonces(){
     <div style="background:#fff;border-radius:14px;padding:14px 16px;border:1.5px solid ${a.boosted?'#ffcc02':'#e0e0e0'};margin-bottom:10px;${a.boosted?'box-shadow:0 2px 12px rgba(245,127,23,.15);':''}${status!=='disponible'?'opacity:.85;':''}">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;">
         <div><div style="font-weight:800;font-size:14px;">${a.kind} — ${a.city}</div>
-        <div style="font-size:12px;color:#888;margin-top:2px;">${formatPrice(a.price,a.type)}${+a.surface>0?' · '+a.surface+' m²':''}</div>
-        <div style="font-size:11px;color:#aaa;margin-top:4px;">👁 ${a.views||0} vue${(a.views||0)>1?'s':''} · ${new Date(a.created_at).toLocaleDateString('fr-BE')}</div>
+        <div style="font-size:12px;color:#6b6b6b;margin-top:2px;">${formatPrice(a.price,a.type)}${+a.surface>0?' · '+a.surface+' m²':''}</div>
+        <div style="font-size:11px;color:#6b6b6b;margin-top:4px;">👁 ${a.views||0} vue${(a.views||0)>1?'s':''} · ${new Date(a.created_at).toLocaleDateString('fr-BE')}</div>
         <div style="font-size:11px;color:#1b5e20;margin-top:2px;font-weight:600;">📋 ID: <strong>#${esc(String(a.id||''))}</strong>${a.agency_ref ? ` · Réf. : <strong>${esc(a.agency_ref)}</strong>` : ''}</div></div>
         <span style="padding:4px 10px;border-radius:20px;font-size:10px;font-weight:800;background:${a.type==='vente'?'#1b5e20':'#0d47a1'};color:#fff;">${a.type.toUpperCase()}</span>
       </div>
@@ -6304,7 +6308,7 @@ async function loadMyAnnonces(){
         ${isAgencePro ? `
           <button onclick="useAgencyBoost('${a.id}')" style="flex:2;min-width:140px;padding:12px;border-radius:10px;border:none;background:linear-gradient(135deg,#1b5e20,#2e7d32);color:#fff;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 3px 10px rgba(27,94,32,.3);letter-spacing:.3px;">⚡ ${a.boosted ? 'Re-booster · gratuit' : 'Booster gratuit (10j)'}</button>
         ` : a.boosted ? `
-          <button onclick="openBoostModal('${a.id}')" style="flex:1;min-width:100px;padding:10px;border-radius:10px;border:1.5px solid #f57f17;background:#fff;color:#f57f17;font-size:12px;font-weight:800;cursor:pointer;">⚡ Renouveler</button>
+          <button onclick="openBoostModal('${a.id}')" style="flex:1;min-width:100px;padding:10px;border-radius:10px;border:1.5px solid #f57f17;background:#fff;color:#b45309;font-size:12px;font-weight:800;cursor:pointer;">⚡ Renouveler</button>
         ` : `
           <button onclick="openBoostModal('${a.id}')" style="flex:2;min-width:140px;padding:12px;border-radius:10px;border:none;background:linear-gradient(135deg,#f57f17,#ff9800);color:#fff;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 3px 10px rgba(245,127,23,.3);letter-spacing:.3px;">⚡ BOOSTER · 4,99€</button>
         `}
@@ -6457,7 +6461,7 @@ function renderEditPhotos(){
   const list = document.getElementById("editPhotosList");
   if(!list) return;
   if(editCurrentPhotos.length === 0){
-    list.innerHTML = `<div style="font-size:12px;color:#aaa;padding:8px;">Aucune photo pour le moment</div>`;
+    list.innerHTML = `<div style="font-size:12px;color:#6b6b6b;padding:8px;">Aucune photo pour le moment</div>`;
     return;
   }
   list.innerHTML = editCurrentPhotos.map((url, i) => `
@@ -6851,7 +6855,7 @@ function calculateNotaire(){
 
   if(hasCredit && creditAmount > 0){
     detailHtml += `
-      <div style="font-size:11px;font-weight:800;color:#f57f17;margin:16px 0 4px;letter-spacing:1px;">🏦 ACTE DE CRÉDIT — ${fmt(totalCredit)}</div>
+      <div style="font-size:11px;font-weight:800;color:#b45309;margin:16px 0 4px;letter-spacing:1px;">🏦 ACTE DE CRÉDIT — ${fmt(totalCredit)}</div>
       <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0f0f0;">
         <span style="font-size:12px;color:#555;">Droits d'inscription hypothécaire</span>
         <strong style="font-size:12px;color:#1a1a1a;">${fmt(droitsInscription)}</strong>
@@ -6975,7 +6979,7 @@ function searchCommuneEstim(input){
   if(matches.length === 0){ dropdown.classList.add("hidden"); return; }
   dropdown.innerHTML = matches.map(c => `
     <div onclick="selectCommuneEstim('${escJsString(c.name)}')" style="padding:10px 14px;cursor:pointer;border-bottom:1px solid #f0f0f0;font-size:14px;" onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='#fff'">
-      📍 <strong>${c.name}</strong> <span style="color:#888;font-size:12px;">· ${c.province}</span>
+      📍 <strong>${c.name}</strong> <span style="color:#6b6b6b;font-size:12px;">· ${c.province}</span>
     </div>`).join('');
   dropdown.classList.remove("hidden");
 }
@@ -8578,7 +8582,7 @@ function previewVideos(input){
   div.style.cssText = "position:relative;width:100%;border-radius:10px;overflow:hidden;border:2px solid #f57f17;margin-bottom:8px;";
   div.innerHTML = `
     <video src="${url}" controls style="width:100%;max-height:200px;object-fit:cover;display:block;" playsinline></video>
-    <div style="padding:6px 10px;background:#fff8f0;font-size:11px;color:#f57f17;font-weight:700;">📹 Visite virtuelle</div>
+    <div style="padding:6px 10px;background:#fff8f0;font-size:11px;color:#b45309;font-weight:700;">📹 Visite virtuelle</div>
     <button onclick="this.parentNode.remove();document.getElementById('videoInput').value='';" style="position:absolute;top:6px;right:6px;background:rgba(0,0,0,.5);color:#fff;border:none;border-radius:50%;width:24px;height:24px;font-size:12px;cursor:pointer;">✕</button>`;
   preview.appendChild(div);
 }
@@ -8608,7 +8612,7 @@ function videoEmbedHtml(url){
     return `<video src="${escUrl(u)}" controls style="width:100%;border-radius:10px;max-height:400px;background:#000;" playsinline></video>`;
   }
   // Fallback : lien brut
-  return `<a href="${escUrl(u)}" target="_blank" rel="noopener" style="display:block;padding:14px;background:#fff;border:1.5px dashed #f57f17;border-radius:10px;text-align:center;color:#f57f17;font-weight:700;text-decoration:none;">📹 Voir la vidéo (lien externe)</a>`;
+  return `<a href="${escUrl(u)}" target="_blank" rel="noopener" style="display:block;padding:14px;background:#fff;border:1.5px dashed #f57f17;border-radius:10px;text-align:center;color:#b45309;font-weight:700;text-decoration:none;">📹 Voir la vidéo (lien externe)</a>`;
 }
 
 function renderModalVideos(l){
@@ -8619,7 +8623,7 @@ function renderModalVideos(l){
   const videosHtml = l.videos.map(v => videoEmbedHtml(v)).filter(Boolean).join('<div style="height:10px;"></div>');
   el.innerHTML = `
     <div style="background:#fff8f0;border-radius:14px;padding:14px;border:1.5px solid #ffe0b2;margin-bottom:4px;">
-      <div style="font-size:12px;font-weight:800;color:#f57f17;letter-spacing:1px;margin-bottom:10px;">📹 VISITE VIRTUELLE</div>
+      <div style="font-size:12px;font-weight:800;color:#b45309;letter-spacing:1px;margin-bottom:10px;">📹 VISITE VIRTUELLE</div>
       ${videosHtml}
     </div>`;
 }
@@ -8746,7 +8750,7 @@ function renderAdminUsers(profils, append){
   const annoncesByUser = adminAnnoncesByUserMap;
   const el = document.getElementById("adminUsersList");
   if(!profils || profils.length === 0){
-    el.innerHTML = `<div style="text-align:center;padding:40px;color:#aaa;"><div style="font-size:40px;margin-bottom:10px;">👥</div><div style="font-weight:700;">Aucun utilisateur trouvé</div></div>`;
+    el.innerHTML = `<div style="text-align:center;padding:40px;color:#6b6b6b;"><div style="font-size:40px;margin-bottom:10px;">👥</div><div style="font-weight:700;">Aucun utilisateur trouvé</div></div>`;
     return;
   }
 
@@ -8772,7 +8776,7 @@ function renderAdminUsers(profils, append){
       const more = count - preview.length;
       annoncesHtml = `<div style="background:#f8f9fa;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:11px;">` +
         preview.map(a => `<div style="color:#1b5e20;font-weight:600;margin:2px 0;cursor:pointer;" onclick="closeAdminThenOpenAnnonce('${escJsString(String(a.id))}')">↳ <strong>#${esc(String(a.id))}</strong> · ${esc(a.kind || 'Bien')} à ${esc(a.city || '?')}</div>`).join('') +
-        (more > 0 ? `<div style="color:#888;font-style:italic;margin-top:4px;">+ ${more} autre${more>1?'s':''} annonce${more>1?'s':''}</div>` : '') +
+        (more > 0 ? `<div style="color:#6b6b6b;font-style:italic;margin-top:4px;">+ ${more} autre${more>1?'s':''} annonce${more>1?'s':''}</div>` : '') +
         `</div>`;
     }
     const viewAllBtn = count > 0
@@ -8785,7 +8789,7 @@ function renderAdminUsers(profils, append){
         <div>
           <div style="font-weight:800;font-size:13px;color:#1b5e20;cursor:pointer;text-decoration:underline;" onclick="showUserAnnonces('${escJsString(p.id)}')">📧 ${esc(email)}${newBadge}</div>
           <div style="font-size:12px;color:#555;margin-top:2px;">🏠 ${count} annonce${count>1?'s':''} publiée${count>1?'s':''}</div>
-          <div style="font-size:11px;color:#aaa;">${p.created_at ? esc(new Date(p.created_at).toLocaleDateString('fr-BE')) : ''}</div>
+          <div style="font-size:11px;color:#6b6b6b;">${p.created_at ? esc(new Date(p.created_at).toLocaleDateString('fr-BE')) : ''}</div>
         </div>
         <span style="padding:4px 12px;border-radius:20px;font-size:11px;font-weight:800;background:${colors[tier]};color:#fff;">⭐ ${labels[tier]}</span>
       </div>
@@ -8799,7 +8803,7 @@ function renderAdminUsers(profils, append){
     </div>`;
   }).join('') + (remaining > 0
     ? `<button onclick="showMoreAdminUsers()" style="width:100%;padding:12px;border-radius:12px;border:1.5px dashed #1b5e20;background:#f1f8e9;color:#1b5e20;font-size:13px;font-weight:800;cursor:pointer;margin-top:4px;">⬇️ Afficher plus (${remaining} restant${remaining>1?'s':''} sur ${profils.length})</button>`
-    : `<div style="text-align:center;color:#aaa;font-size:12px;padding:10px;">— ${profils.length} membre${profils.length>1?'s':''} affiché${profils.length>1?'s':''} —</div>`);
+    : `<div style="text-align:center;color:#6b6b6b;font-size:12px;padding:10px;">— ${profils.length} membre${profils.length>1?'s':''} affiché${profils.length>1?'s':''} —</div>`);
 }
 
 function showMoreAdminUsers(){
@@ -8848,7 +8852,7 @@ async function showUserAnnonces(userId, emailArg){
   badge.id = "userFilterBadge";
   badge.style.cssText = "background:#e8f5e9;border:1px solid #c8e6c9;border-radius:10px;padding:8px 14px;font-size:12px;color:#2e7d32;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;";
   const count = (userAnnonces||[]).length;
-  badge.innerHTML = `<span>📧 ${esc(email)} · ${count} annonce${count>1?'s':''}</span><button onclick="clearUserFilter()" style="background:none;border:none;color:#888;cursor:pointer;font-size:16px;">✕</button>`;
+  badge.innerHTML = `<span>📧 ${esc(email)} · ${count} annonce${count>1?'s':''}</span><button onclick="clearUserFilter()" style="background:none;border:none;color:#6b6b6b;cursor:pointer;font-size:16px;">✕</button>`;
   const annoncesListEl = document.getElementById("adminAnnoncesList");
   if(annoncesListEl) annoncesListEl.before(badge);
 }
@@ -9101,7 +9105,7 @@ async function loadAdminStats(){
     <div style="background:#fff;border-radius:14px;padding:16px;text-align:center;border:1px solid #e8f5e9;box-shadow:0 2px 8px rgba(0,0,0,.05);">
       <div style="font-size:28px;margin-bottom:6px;">${s.icon}</div>
       <div style="font-size:24px;font-weight:900;color:${s.color};">${s.val}</div>
-      <div style="font-size:11px;color:#888;margin-top:2px;">${s.label}</div>
+      <div style="font-size:11px;color:#6b6b6b;margin-top:2px;">${s.label}</div>
     </div>`).join('');
 
   // 📍 Sources des visites (depuis ?source=flyer / ?source=facebook / etc.)
@@ -9157,7 +9161,7 @@ async function loadVisitSources(){
     if(sourceList.length === 0){
       container.innerHTML = `
         <div style="font-size:14px;font-weight:800;color:#1b5e20;margin-bottom:8px;">📍 Sources des visites (30j)</div>
-        <div style="font-size:12px;color:#888;font-style:italic;">Aucune visite trackée pour le moment. Ajoute <code style="background:#f1f8e9;padding:2px 6px;border-radius:4px;">?source=flyer</code> à tes liens (flyer, Facebook, etc.) pour mesurer chaque canal.</div>`;
+        <div style="font-size:12px;color:#6b6b6b;font-style:italic;">Aucune visite trackée pour le moment. Ajoute <code style="background:#f1f8e9;padding:2px 6px;border-radius:4px;">?source=flyer</code> à tes liens (flyer, Facebook, etc.) pour mesurer chaque canal.</div>`;
       return;
     }
 
@@ -9177,7 +9181,7 @@ async function loadVisitSources(){
             <span style="font-size:18px;">${meta.icon}</span>
             <span style="flex:1;font-size:13px;font-weight:700;color:#1a1a1a;">${meta.label}</span>
             <span style="background:#fff;color:${meta.color};padding:3px 10px;border-radius:12px;font-size:12px;font-weight:800;border:1.5px solid ${meta.color};">${n}</span>
-            <span style="font-size:11px;color:#888;min-width:35px;text-align:right;">${pct}%</span>
+            <span style="font-size:11px;color:#6b6b6b;min-width:35px;text-align:right;">${pct}%</span>
           </div>`;
         }).join('')}
       </div>`;
@@ -9335,7 +9339,7 @@ window.filterAdminAnnonces = filterAdminAnnonces;
 function renderAdminAnnonces(list){
   const el = document.getElementById("adminAnnoncesList");
   if(!list || list.length === 0){
-    el.innerHTML = `<div style="text-align:center;padding:40px;color:#aaa;">Aucune annonce</div>`;
+    el.innerHTML = `<div style="text-align:center;padding:40px;color:#6b6b6b;">Aucune annonce</div>`;
     return;
   }
   el.innerHTML = list.map(a => {
@@ -9351,8 +9355,8 @@ function renderAdminAnnonces(list){
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
         <div>
           <div style="font-weight:800;font-size:14px;color:#1a1a1a;">${esc(a.kind)} — ${esc(a.city)} ${esc(a.zip||'')}</div>
-          <div style="font-size:12px;color:#888;margin-top:2px;">${formatPrice(a.price, a.type)} · ${+a.surface||0}m² · ${esc(a.agent)}</div>
-          <div style="font-size:11px;color:#aaa;margin-top:2px;">👁 ${+a.views||0} vues · ${a.created_at ? esc(timeAgo(a.created_at)) : ''}</div>
+          <div style="font-size:12px;color:#6b6b6b;margin-top:2px;">${formatPrice(a.price, a.type)} · ${+a.surface||0}m² · ${esc(a.agent)}</div>
+          <div style="font-size:11px;color:#6b6b6b;margin-top:2px;">👁 ${+a.views||0} vues · ${a.created_at ? esc(timeAgo(a.created_at)) : ''}</div>
           <div style="font-size:11px;color:#1b5e20;margin-top:2px;font-weight:600;">📋 ID: <strong>#${esc(String(a.id||''))}</strong>${a.agency_ref ? ` · Réf. agence : <strong>${esc(a.agency_ref)}</strong>` : ''}</div>
           ${a.phone?`<div style="font-size:11px;color:#555;margin-top:2px;">📞 ${esc(a.phone)}</div>`:''}
           ${a.email?`<div style="font-size:11px;color:#555;">✉️ ${esc(a.email)}</div>`:''}
@@ -9422,7 +9426,7 @@ async function loadAdminAgences(){
   if(!container) return;
   // Réutilise les annonces déjà chargées ; sinon les charge
   if(!allAdminAnnonces || allAdminAnnonces.length === 0){
-    container.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">Chargement…</p>';
+    container.innerHTML = '<p style="text-align:center;color:#6b6b6b;padding:20px;">Chargement…</p>';
     await loadAdminAnnonces();
   }
   // Regroupe par agence (champ `agent`) — exclut les particuliers.
@@ -9459,7 +9463,7 @@ function renderAdminAgences(){
   if(!container) return;
   const agences = _adminAgencesData;
   if(!agences || agences.length === 0){
-    container.innerHTML = '<p style="text-align:center;color:#888;padding:30px;">Aucune annonce d\'agence pour le moment.</p>';
+    container.innerHTML = '<p style="text-align:center;color:#6b6b6b;padding:30px;">Aucune annonce d\'agence pour le moment.</p>';
     return;
   }
 
@@ -9499,7 +9503,7 @@ function renderAdminAgences(){
             <div style="font-weight:800;font-size:13.5px;${st==='hors_ligne'?'color:#78909c;':''}">${esc(a.kind||'Bien')} — ${esc(a.city||'')}</div>
             ${Array.isArray(a.photos)&&a.photos.length===0?`<span style="font-size:10px;font-weight:800;color:#c62828;white-space:nowrap;">📸 0</span>`:''}
           </div>
-          <div style="font-size:12px;color:#888;margin-top:2px;">${formatPrice(a.price,a.type)}${+a.surface>0?' · '+esc(a.surface)+' m²':''}${a.boosted?' · ⚡ boostée':''} · 👁 ${+a.views||0}</div>
+          <div style="font-size:12px;color:#6b6b6b;margin-top:2px;">${formatPrice(a.price,a.type)}${+a.surface>0?' · '+esc(a.surface)+' m²':''}${a.boosted?' · ⚡ boostée':''} · 👁 ${+a.views||0}</div>
           <div style="font-size:11px;color:#1b5e20;margin-top:3px;font-weight:600;">📋 #${esc(String(a.id||''))}${a.agency_ref?' · Réf. '+esc(a.agency_ref):''} · ${a.created_at?new Date(a.created_at).toLocaleDateString('fr-BE'):''}</div>
         </div>
         <select aria-label="Statut de l'annonce" onchange="adminAgenceStatut('${id}', this.value, this)" style="width:100%;margin-top:10px;padding:9px;border-radius:9px;border:1.5px solid #c8e6c9;font-size:14px;font-weight:700;background:#fff;">
@@ -9513,7 +9517,7 @@ function renderAdminAgences(){
         </div>
       </div>`;
     });
-    html += `</div><p id="adminAgenceAucun" class="hidden" style="text-align:center;color:#888;padding:16px;">Aucune annonce ne correspond.</p>`;
+    html += `</div><p id="adminAgenceAucun" class="hidden" style="text-align:center;color:#6b6b6b;padding:16px;">Aucune annonce ne correspond.</p>`;
     container.innerHTML = html;
     if(_adminAgenceFiltre) adminAgenceFiltrer(_adminAgenceFiltre);
     return;
@@ -9526,7 +9530,7 @@ function renderAdminAgences(){
     html += `<div onclick="_adminAgencesSelectedIdx=${idx};_adminAgenceFiltre='';renderAdminAgences();" style="background:#fff;border-radius:12px;padding:14px 16px;border:1.5px solid #e0e0e0;margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;" onmouseover="this.style.borderColor='#1b5e20'" onmouseout="this.style.borderColor='#e0e0e0'">
       <div>
         <div style="font-weight:800;font-size:14px;color:#1a1a1a;">🏢 ${esc(ag.name)}</div>
-        <div style="font-size:12px;color:#888;margin-top:2px;">${ag.total} annonce${ag.total>1?'s':''}${ag.boosted>0?` · ⚡ ${ag.boosted} boostée${ag.boosted>1?'s':''}`:''}${(n => n ? ` · ⚫ ${n} hors ligne` : '')(ag.annonces.filter(a => a.status === 'hors_ligne').length)}</div>
+        <div style="font-size:12px;color:#6b6b6b;margin-top:2px;">${ag.total} annonce${ag.total>1?'s':''}${ag.boosted>0?` · ⚡ ${ag.boosted} boostée${ag.boosted>1?'s':''}`:''}${(n => n ? ` · ⚫ ${n} hors ligne` : '')(ag.annonces.filter(a => a.status === 'hors_ligne').length)}</div>
       </div>
       <div style="font-size:20px;color:#ccc;">›</div>
     </div>`;
@@ -9627,7 +9631,7 @@ async function loadAdminSignalements(){
   const { data } = await sbClient.from('signalements').select('*').order('created_at', {ascending:false});
   const el = document.getElementById("adminSignalementsList");
   if(!data || data.length === 0){
-    el.innerHTML = `<div style="text-align:center;padding:40px;color:#aaa;">Aucun signalement 🎉</div>`;
+    el.innerHTML = `<div style="text-align:center;padding:40px;color:#6b6b6b;">Aucun signalement 🎉</div>`;
     return;
   }
   el.innerHTML = data.map(s => `
@@ -9635,14 +9639,14 @@ async function loadAdminSignalements(){
       <div style="display:flex;justify-content:space-between;align-items:flex-start;">
         <div>
           <div style="font-weight:800;font-size:13px;color:#e53935;">🚩 ${esc(s.raison)}</div>
-          <div style="font-size:12px;color:#888;margin-top:4px;">Annonce #${esc(s.annonce_id)}</div>
+          <div style="font-size:12px;color:#6b6b6b;margin-top:4px;">Annonce #${esc(s.annonce_id)}</div>
           ${s.detail?`<div style="font-size:12px;color:#555;margin-top:4px;font-style:italic;">"${esc(s.detail)}"</div>`:''}
-          <div style="font-size:11px;color:#aaa;margin-top:4px;">${s.created_at ? timeAgo(s.created_at) : ''}</div>
+          <div style="font-size:11px;color:#6b6b6b;margin-top:4px;">${s.created_at ? timeAgo(s.created_at) : ''}</div>
         </div>
       </div>
       <div style="display:flex;gap:8px;margin-top:10px;">
         <button onclick="openModal('${s.annonce_id}');showPage('home')" style="flex:1;padding:8px;border-radius:10px;border:1.5px solid #1b5e20;background:transparent;color:#1b5e20;font-size:12px;font-weight:700;cursor:pointer;">👁 Voir l'annonce</button>
-        <button onclick="adminDeleteSignalement('${s.id}')" style="flex:1;padding:8px;border-radius:10px;border:1.5px solid #e0e0e0;background:transparent;color:#888;font-size:12px;font-weight:700;cursor:pointer;">✅ Traité</button>
+        <button onclick="adminDeleteSignalement('${s.id}')" style="flex:1;padding:8px;border-radius:10px;border:1.5px solid #e0e0e0;background:transparent;color:#6b6b6b;font-size:12px;font-weight:700;cursor:pointer;">✅ Traité</button>
       </div>
     </div>`).join('');
 }
@@ -9738,11 +9742,11 @@ function renderPriceEstim(l) {
   const market = PRIX_MARCHE[l.city];
   const pricePerM2 = Math.round(l.price / l.surface);
   let html = `<div style="background:#f8faf8;border-radius:12px;padding:14px;border:1px solid #e8f5e9;">
-    <div style="font-size:11px;font-weight:800;color:#888;letter-spacing:1px;margin-bottom:8px;">💶 PRIX AU M²</div>
+    <div style="font-size:11px;font-weight:800;color:#6b6b6b;letter-spacing:1px;margin-bottom:8px;">💶 PRIX AU M²</div>
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
       <div style="text-align:center;">
         <div style="font-size:20px;font-weight:900;color:#1b5e20;">${pricePerM2.toLocaleString('fr-BE')} €</div>
-        <div style="font-size:11px;color:#888;">Cette annonce</div>
+        <div style="font-size:11px;color:#6b6b6b;">Cette annonce</div>
       </div>`;
 
   if (market) {
@@ -9755,14 +9759,14 @@ function renderPriceEstim(l) {
       <div style="width:1px;background:#e0e0e0;align-self:stretch;"></div>
       <div style="text-align:center;">
         <div style="font-size:20px;font-weight:900;color:#555;">~${ref.toLocaleString('fr-BE')} €</div>
-        <div style="font-size:11px;color:#888;">Marché ${l.city}</div>
+        <div style="font-size:11px;color:#6b6b6b;">Marché ${l.city}</div>
       </div>
       <div style="flex:1;text-align:right;">
         <span style="font-size:12px;font-weight:800;color:${color};">${label}</span>
-        <div style="font-size:11px;color:#aaa;margin-top:2px;">${pct > 0 ? '+' : ''}${pct}% vs marché</div>
+        <div style="font-size:11px;color:#6b6b6b;margin-top:2px;">${pct > 0 ? '+' : ''}${pct}% vs marché</div>
       </div>`;
   }
-  html += `</div><div style="font-size:10px;color:#aaa;margin-top:8px;">* Estimation basée sur les prix moyens du marché belge 2025</div></div>`;
+  html += `</div><div style="font-size:10px;color:#6b6b6b;margin-top:8px;">* Estimation basée sur les prix moyens du marché belge 2025</div></div>`;
   el.innerHTML = html;
 }
 
@@ -9784,14 +9788,14 @@ async function renderSimilar(l) {
 
   if (similar.length === 0) { el.innerHTML = ''; return; }
   el.innerHTML = `
-    <div style="margin-bottom:8px;font-size:12px;font-weight:800;color:#888;letter-spacing:1px;">ANNONCES SIMILAIRES</div>
+    <div style="margin-bottom:8px;font-size:12px;font-weight:800;color:#6b6b6b;letter-spacing:1px;">ANNONCES SIMILAIRES</div>
     <div style="display:flex;flex-direction:column;gap:8px;">
       ${similar.map(s => `
         <div onclick="openModal(${+s.id||0})" style="display:flex;align-items:center;gap:12px;background:#f8faf8;border-radius:12px;padding:10px 14px;border:1px solid #e8f5e9;cursor:pointer;">
           <div style="font-size:28px;flex-shrink:0;">${s.img && String(s.img).startsWith('http') ? `<img src="${escUrl(s.img)}" loading="lazy" decoding="async" style="width:40px;height:40px;border-radius:8px;object-fit:cover;"/>` : (esc(s.img)||'🏠')}</div>
           <div style="flex:1;min-width:0;">
             <div style="font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.kind)} — ${esc(s.city)}</div>
-            <div style="font-size:12px;color:#888;">${+s.surface||0} m² · ${s.rooms > 0 ? (+s.rooms)+' ch.' : ''}</div>
+            <div style="font-size:12px;color:#6b6b6b;">${+s.surface||0} m² · ${s.rooms > 0 ? (+s.rooms)+' ch.' : ''}</div>
           </div>
           <div style="font-weight:900;font-size:14px;color:#1b5e20;flex-shrink:0;">${formatPrice(s.price, s.type)}</div>
         </div>`).join('')}
@@ -9902,7 +9906,7 @@ function showAutocomplete() {
       style="padding:12px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f5f5f5;">
       <div>
         <span style="font-weight:700;font-size:14px;color:#1a1a1a;">📍 ${r.name}</span>
-        ${r.province ? `<span style="font-size:11px;color:#888;margin-left:8px;">${r.province}</span>` : ''}
+        ${r.province ? `<span style="font-size:11px;color:#6b6b6b;margin-left:8px;">${r.province}</span>` : ''}
       </div>
       ${r.postcode ? `<span style="font-size:12px;font-weight:700;color:#1b5e20;background:#e8f5e9;padding:2px 8px;border-radius:20px;">${r.postcode}</span>` : ''}
     </div>`).join('');
@@ -10054,7 +10058,7 @@ async function searchCommuneForm(input){
 
     dropdown.innerHTML = allResults.map(c => `
       <div onclick="selectCommuneForm('${escJsString(c.name)}', '${escJsString(c.postcode||'')}')" style="padding:10px 14px;cursor:pointer;border-bottom:1px solid #f0f0f0;font-size:14px;" onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='#fff'">
-        📍 <strong>${c.name}</strong> ${c.postcode ? `<span style="color:#888;font-size:12px;">· ${c.postcode}</span>` : ''}
+        📍 <strong>${c.name}</strong> ${c.postcode ? `<span style="color:#6b6b6b;font-size:12px;">· ${c.postcode}</span>` : ''}
       </div>
     `).join('');
     dropdown.classList.remove("hidden");
@@ -10124,7 +10128,7 @@ if(window.IMMO_ANDROID_APP){
 
 <!-- 📱 v137 : recrutement testeurs app Android (navigateur Android uniquement, pas dans l'app) -->
 <div id="testeurBanner" style="display:none;position:fixed;left:12px;right:12px;bottom:92px;z-index:9995;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:14px 16px;border:1.5px solid #c8e6c9;max-width:480px;margin:0 auto;">
-  <button onclick="fermerTesteurBanner()" aria-label="Fermer" style="position:absolute;top:6px;right:10px;background:none;border:none;font-size:20px;color:#999;cursor:pointer;">×</button>
+  <button onclick="fermerTesteurBanner()" aria-label="Fermer" style="position:absolute;top:6px;right:10px;background:none;border:none;font-size:20px;color:#6b6b6b;cursor:pointer;">×</button>
   <div id="tb_step1">
     <div style="font-weight:800;color:#1b5e20;font-size:15px;padding-right:20px;" data-tb="titre">📱 Testez l'app ImmoLibre en avant-première</div>
     <div style="font-size:13px;color:#555;margin:6px 0 10px;" data-tb="texte">On cherche des testeurs Android. Laissez votre adresse Gmail : on vous envoie l'invitation. Gratuit, 2 minutes.</div>
@@ -10277,7 +10281,7 @@ if(window.IMMO_ANDROID_APP){
     var box = document.getElementById('adminTesteursBox');
     var list = document.getElementById('adminContactsList');
     if(!box || !list) return;
-    list.innerHTML = '<div style="text-align:center;color:#888;padding:20px;">⏳ Chargement…</div>';
+    list.innerHTML = '<div style="text-align:center;color:#6b6b6b;padding:20px;">⏳ Chargement…</div>';
     var res = await sbClient.from('contacts').select('id,nom,email,sujet,message,created_at').order('created_at', { ascending:false }).limit(300);
     if(res.error){ list.innerHTML = '<div style="color:#c62828;padding:12px;">❌ Erreur de chargement</div>'; return; }
     var rows = res.data || [];
@@ -10299,12 +10303,12 @@ if(window.IMMO_ANDROID_APP){
               return '• ' + esc(e) + (nonGmail ? ' <span style="color:#e65100;font-size:11px;">(pas Gmail : vérifier compte Google)</span>' : '');
             }).join('<br>') + '</div>' : '') +
       '</div>';
-    if(!autres.length){ list.innerHTML = '<div style="text-align:center;color:#888;padding:20px;">Aucun message</div>'; return; }
+    if(!autres.length){ list.innerHTML = '<div style="text-align:center;color:#6b6b6b;padding:20px;">Aucun message</div>'; return; }
     list.innerHTML = autres.map(function(r){
       return '<div style="background:#fff;border:1.5px solid #eee;border-radius:12px;padding:12px 14px;margin-bottom:10px;">' +
         '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
           '<strong style="font-size:14px;">' + esc(r.nom) + '</strong>' +
-          '<span style="font-size:11px;color:#999;">' + quand(r.created_at) + '</span>' +
+          '<span style="font-size:11px;color:#6b6b6b;">' + quand(r.created_at) + '</span>' +
         '</div>' +
         '<div style="font-size:12px;margin:2px 0 6px;"><a href="mailto:' + esc(r.email) + '" style="color:#1b5e20;">' + esc(r.email) + '</a>' +
           (r.sujet ? ' · <span style="color:#666;">' + esc(r.sujet) + '</span>' : '') + '</div>' +
@@ -10478,13 +10482,13 @@ if(window.IMMO_ANDROID_APP){
         '<a href="/?annonce=' + a.id + '" target="_blank" style="font-size:12px;color:#1b5e20;font-weight:700;">Voir l\'annonce ↗</a>' +
       '</div>' +
       '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;">' +
-        '<div><div style="font-size:11px;color:#888;margin-bottom:4px;">Couverture</div><img id="igCouv-' + f.id + '" style="width:160px;height:200px;object-fit:cover;border-radius:10px;background:#eee;"/></div>' +
+        '<div><div style="font-size:11px;color:#6b6b6b;margin-bottom:4px;">Couverture</div><img id="igCouv-' + f.id + '" style="width:160px;height:200px;object-fit:cover;border-radius:10px;background:#eee;"/></div>' +
         '<div style="flex:1;min-width:220px;">' +
-          '<div style="font-size:11px;color:#888;margin-bottom:4px;">Photos suivantes (' + (modifiable ? 'décoche celles à retirer, 9 max' : 'carrousel') + ')</div>' +
-          '<div>' + (vignettes || '<span style="font-size:12px;color:#888;">Une seule photo : la couverture</span>') + '</div>' +
+          '<div style="font-size:11px;color:#6b6b6b;margin-bottom:4px;">Photos suivantes (' + (modifiable ? 'décoche celles à retirer, 9 max' : 'carrousel') + ')</div>' +
+          '<div>' + (vignettes || '<span style="font-size:12px;color:#6b6b6b;">Une seule photo : la couverture</span>') + '</div>' +
         '</div>' +
       '</div>' +
-      '<div style="font-size:11px;color:#888;margin:10px 0 4px;">Légende</div>' +
+      '<div style="font-size:11px;color:#6b6b6b;margin:10px 0 4px;">Légende</div>' +
       '<textarea id="igLeg-' + f.id + '" ' + (modifiable ? '' : 'readonly') + ' rows="9" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:13px;font-family:inherit;">' + e(f.legende) + '</textarea>' +
       (f.erreur ? '<div style="font-size:12px;color:#c62828;margin-top:6px;">⚠️ ' + e(f.erreur) + '</div>' : '') +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' + boutons + '</div>' +
@@ -10495,7 +10499,7 @@ if(window.IMMO_ANDROID_APP){
   async function loadAdminInsta(){
     var box = document.getElementById('adminInstaList');
     if (!box) return;
-    box.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">Chargement…</p>';
+    box.innerHTML = '<p style="text-align:center;color:#6b6b6b;padding:20px;">Chargement…</p>';
     var r = await sbClient.from('instagram_file').select('*').order('cree_le', { ascending: false }).limit(40);
     if (r.error){ box.innerHTML = '<p style="color:#c62828;">Erreur : ' + e(r.error.message) + '</p>'; return; }
     var file = r.data || [];
@@ -10509,7 +10513,7 @@ if(window.IMMO_ANDROID_APP){
     var actifs = file.filter(function(f){ return ['propose','valide','en_cours','erreur'].indexOf(f.statut) >= 0; });
     var histo = file.filter(function(f){ return ['publie','ignore'].indexOf(f.statut) >= 0; }).slice(0, 15);
     var html = actifs.length ? actifs.map(carte).join('') :
-      '<p style="text-align:center;color:#888;padding:16px;">Aucune annonce en attente. Une nouvelle est proposée chaque matin à 9h, ou propose-en une ci-dessus.</p>';
+      '<p style="text-align:center;color:#6b6b6b;padding:16px;">Aucune annonce en attente. Une nouvelle est proposée chaque matin à 9h, ou propose-en une ci-dessus.</p>';
     if (histo.length){
       html += '<h4 style="font-size:14px;color:#1b5e20;margin:18px 0 8px;">Historique</h4>' + histo.map(function(f){
         var a = _igAnnonces[f.annonce_id] || {};
@@ -10642,7 +10646,7 @@ if(window.IMMO_ANDROID_APP){
             bouton('⬇️ Télécharger les photos', 'igTkTelecharger(' + id + ')', '#1b5e20') +
             bouton('📋 Copier le texte', 'igTkCopier(' + id + ')', '#555555') +
           '</div>' +
-          '<div style="color:#888;margin-top:8px;line-height:1.5;">Dans TikTok : ＋ → Photos → choisis les images dans l\'ordre → ajoute une musique → colle le texte.</div>' +
+          '<div style="color:#6b6b6b;margin-top:8px;line-height:1.5;">Dans TikTok : ＋ → Photos → choisis les images dans l\'ordre → ajoute une musique → colle le texte.</div>' +
         '</div>');
     } catch(err){ msg(id, '❌ TikTok : ' + e(err.message), '#c62828'); }
   };
@@ -10901,6 +10905,159 @@ window.addEventListener('load', function(){
     } catch(e){ console.warn('v146 auth url', e); }
   }, 900);
 });
+</script>
+<!-- ♿ v159 : accessibilité clavier et lecteurs d'écran -->
+<script>
+(function(){
+  var NOMS = { '‹':'Précédent', '›':'Suivant', '‹‹':'Début', '››':'Fin', '👁️':'Afficher ou masquer le mot de passe', '👁':'Afficher ou masquer le mot de passe',
+               '🔄':'Actualiser', '⚙':'Administration', '⚙️':'Administration', '✕':'Fermer', '×':'Fermer', '✖':'Fermer', '❤️':'Retirer des favoris', '🤍':'Ajouter aux favoris',
+               '🔍':'Rechercher', '📤':'Partager', '←':'Retour', '→':'Suivant' };
+  var CHAMP = 'input:not([type=hidden]),select,textarea';
+
+  function ameliorer(racine){
+    if (!racine || !racine.querySelectorAll) return;
+    // 1. Éléments cliquables non natifs (cartes d'annonces, faux liens <span>…) : atteignables au clavier
+    racine.querySelectorAll('[onclick]:not(a):not(button):not(input):not(select):not(textarea):not(label):not(option):not(.overlay)').forEach(function(el){
+      if (el.dataset.a11y) return;
+      el.dataset.a11y = '1';
+      var oc = (el.getAttribute('onclick') || '').trim();
+      if (/^event\.stopPropagation\(\)\s*;?$/.test(oc)) return;           // conteneur de fenêtre
+      if (el.closest('.overlay') === el) return;
+      if (!el.hasAttribute('role')) el.setAttribute('role', (el.tagName === 'SPAN' || el.classList.contains('card')) ? 'link' : 'button');
+      if (!el.hasAttribute('tabindex')) el.tabIndex = 0;
+    });
+    // 2. Boutons à simple symbole : un nom lisible
+    racine.querySelectorAll('button:not([aria-label]),[role=button]:not([aria-label]),[role=link]:not([aria-label])').forEach(function(b){
+      var t = (b.textContent || '').trim();
+      if (/[A-Za-zÀ-ÿ0-9]/.test(t)) return;
+      var n = NOMS[t] || b.getAttribute('title');
+      if (n) b.setAttribute('aria-label', n);
+    });
+    // 3. Libellés reliés à leur champ (<label>Texte</label><select>…)
+    racine.querySelectorAll('label:not([for])').forEach(function(l){
+      if (l.querySelector(CHAMP)) return;
+      var c = l.nextElementSibling, n = 0, cible = null;
+      while (c && n < 2 && !cible){
+        if (c.matches(CHAMP)) cible = c;
+        else if (c.querySelector) { var dedans = c.querySelector(CHAMP); if (dedans && !c.querySelector('label')) cible = dedans; }
+        c = c.nextElementSibling; n++;
+      }
+      if (!cible) return;
+      if (!cible.id) cible.id = 'a11y-' + Math.random().toString(36).slice(2, 9);
+      l.htmlFor = cible.id;
+    });
+    // 4. Menus déroulants sans aucun nom : leur 1re option sert de nom
+    racine.querySelectorAll('select:not([aria-label])').forEach(function(s){
+      if ((s.labels && s.labels.length) || s.getAttribute('aria-labelledby')) return;
+      if (s.options[0]) s.setAttribute('aria-label', s.options[0].text);
+    });
+  }
+
+  // Entrée (et Espace pour les boutons) active les éléments rendus focusables
+  document.addEventListener('keydown', function(e){
+    var t = e.target;
+    if (!t || !t.matches || t.matches('a,button,input,select,textarea,summary')) return;
+    if (!t.matches('[role=link][tabindex],[role=button][tabindex],[role=tab][tabindex]')) return;
+    if (e.key === 'Enter' || (e.key === ' ' && t.getAttribute('role') !== 'link')){
+      e.preventDefault(); t.click();
+    }
+  });
+
+  // ── Fenêtres : titre lu, focus à l'intérieur, Échap, Tab qui reste dedans ──
+  var pile = [];
+  function visible(o){ return !o.classList.contains('hidden') && getComputedStyle(o).display !== 'none'; }
+  function focusables(o){
+    return Array.prototype.filter.call(o.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'),
+      function(x){ return x.offsetParent !== null || x === document.activeElement; });
+  }
+  function ouverte(o){
+    if (pile.some(function(p){ return p.o === o; })) return;
+    pile.push({ o: o, avant: document.activeElement });
+    if (!o.getAttribute('role')) { o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); }
+    var boite = o.querySelector('.modal') || o.firstElementChild || o;
+    if (!o.getAttribute('aria-labelledby') && !o.getAttribute('aria-label')){
+      var h = boite.querySelector('h1,h2,h3,h4');
+      if (h){ if (!h.id) h.id = 'a11y-t-' + Math.random().toString(36).slice(2, 8); o.setAttribute('aria-labelledby', h.id); }
+      else if (o.id === 'galleryModal') o.setAttribute('aria-label', 'Galerie photos');
+    }
+    setTimeout(function(){
+      if (!visible(o) || o.contains(document.activeElement)) return;
+      if (!boite.hasAttribute('tabindex')) boite.setAttribute('tabindex', '-1');
+      try { boite.focus({ preventScroll: true }); } catch(_) { boite.focus(); }
+    }, 60);
+  }
+  function fermee(o){
+    for (var i = pile.length - 1; i >= 0; i--){
+      if (pile[i].o === o){
+        var avant = pile[i].avant; pile.splice(i, 1);
+        if (avant && document.contains(avant) && avant.focus && !pile.length) { try { avant.focus({ preventScroll: true }); } catch(_) {} }
+        return;
+      }
+    }
+  }
+  function verifier(o){ visible(o) ? ouverte(o) : fermee(o); }
+
+  document.addEventListener('keydown', function(e){
+    pile = pile.filter(function(p){ return document.contains(p.o) && visible(p.o); });
+    var haut = pile.length ? pile[pile.length - 1].o : null;
+    if (!haut) return;
+    if (e.key === 'Escape'){
+      e.preventDefault(); e.stopPropagation();
+      var croix = haut.querySelector('[aria-label="Fermer"],button[onclick^="close"]');
+      if (haut.getAttribute('onclick')) haut.click(); else if (croix) croix.click();
+      setTimeout(function(){ verifier(haut); }, 50);
+      return;
+    }
+    if (e.key === 'Tab'){
+      var f = focusables(haut); if (!f.length) return;
+      var premier = f[0], dernier = f[f.length - 1], actif = document.activeElement;
+      if (!haut.contains(actif)) { e.preventDefault(); (e.shiftKey ? dernier : premier).focus(); return; }
+      var i = f.indexOf(actif);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); dernier.focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); premier.focus(); }
+    }
+  }, true);
+
+  // Onglets Connexion / Inscription
+  function majOnglets(){
+    var l = document.getElementById('tabLogin'), r = document.getElementById('tabRegister');
+    if (!l || !r) return;
+    var connexion = (window.currentAuthTab || 'login') === 'login';
+    l.setAttribute('aria-selected', connexion ? 'true' : 'false'); l.tabIndex = connexion ? 0 : -1;
+    r.setAttribute('aria-selected', connexion ? 'false' : 'true'); r.tabIndex = connexion ? -1 : 0;
+  }
+  if (typeof window.switchAuthTab === 'function'){
+    var _sw = window.switchAuthTab;
+    window.switchAuthTab = function(t){ var res = _sw.apply(this, arguments); window.currentAuthTab = t; majOnglets(); return res; };
+    try { switchAuthTab = window.switchAuthTab; } catch(_) {}
+  }
+  document.addEventListener('keydown', function(e){
+    var t = e.target;
+    if (!t || (t.id !== 'tabLogin' && t.id !== 'tabRegister')) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+      e.preventDefault();
+      var autre = t.id === 'tabLogin' ? 'register' : 'login';
+      window.switchAuthTab(autre);
+      document.getElementById(autre === 'login' ? 'tabLogin' : 'tabRegister').focus();
+    }
+  });
+
+  function demarrer(){
+    ameliorer(document);
+    majOnglets();
+    document.querySelectorAll('.overlay').forEach(function(o){ if (visible(o)) ouverte(o); });
+    var attente = null;
+    new MutationObserver(function(muts){
+      muts.forEach(function(m){
+        if (m.type === 'attributes' && m.target.classList && m.target.classList.contains('overlay')) verifier(m.target);
+        if (m.type === 'childList') m.addedNodes.forEach(function(n){ if (n.nodeType === 1 && n.classList.contains('overlay')) setTimeout(function(){ verifier(n); }, 0); });
+        if (m.type === 'childList') m.removedNodes.forEach(function(n){ if (n.nodeType === 1 && n.classList && n.classList.contains('overlay')) fermee(n); });
+      });
+      if (!attente) attente = setTimeout(function(){ attente = null; ameliorer(document); }, 120);
+    }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();
+})();
 </script>
 </body>
 </html>

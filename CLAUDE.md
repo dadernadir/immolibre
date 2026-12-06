@@ -27,11 +27,11 @@ Dernière mise à jour : 06/12/2026.
 5. Ne jamais mettre de secret (mot de passe, keystore, clé API privée) dans le site ou le dépôt.
    La clé Supabase publique (anon) présente dans `index.html` est normale.
 
-## ⚠️ Version en ligne : v158 (point du 06/12/2026) — prochaine : v159
+## ⚠️ Version en ligne : v159 (point du 06/12/2026) — prochaine : v160
 
-- **Toujours repartir du zip `immolibre-deploy-v158.zip`.** `sw.js` : `CACHE_NAME = 'immolibre-v158'`, à monter à chaque version.
-- Les fichiers du site dans ce dépôt sont en **v158** (identiques au zip v158, synchronisés le 06/12/2026).
-- v158 = v155 + script `tools/patch_v156_insta.py` (+ `tools/insta_admin.js`) (ces outils ne sont pas encore dans ce dépôt).
+- **Toujours repartir du zip `immolibre-deploy-v159.zip`.** `sw.js` : `CACHE_NAME = 'immolibre-v159'`, à monter à chaque version.
+- Les fichiers du site dans ce dépôt sont en **v159** (identiques au zip v159, synchronisés le 06/12/2026).
+- v159 = v155 + `tools/patch_v156_insta.py` (+ `insta_admin.js`) puis `tools/patch_v159_a11y.py` (+ `a11y.js`) (ces outils ne sont pas encore dans ce dépôt).
 
 | Version | Contenu |
 |---|---|
@@ -40,6 +40,7 @@ Dernière mise à jour : 06/12/2026.
 | v156 | Onglet admin **📸 Insta** (file Instagram, couverture canvas, validation). |
 | v157 | Bouton collant « Publier mon bien » masqué dans l'admin (il recouvrait les boutons). |
 | v158 | Bouton **📱 TikTok** (photos + texte copié) + suivi auto du statut de publication. |
+| v159 | Accessibilité : cartes et liens au clavier, fenêtres (Échap, focus, titre), contrastes (orange #b45309, gris #6b6b6b), menus et onglets nommés, focus visible, blog avec `<main>` et titres corrigés. |
 
 **Supabase, ajouté côté serveur**
 - Table `instagram_file` (RLS admin) + bucket public `instagram` (écriture/lecture admin).
@@ -63,6 +64,14 @@ Dernière mise à jour : 06/12/2026.
 7. 🟡 `input:focus,select:focus{outline:none}` : focus peu visible ; boutons à symbole seul (‹ › 👁️ 🔄 ⚙) sans `aria-label` ;
    liens du pied de page hauts de 13 px (cible tactile < 24 px) ; article de blog : titre h3 après h1, pas de `<main>`.
 OK : langue FR/NL correcte, pas de zoom bloqué, pas de défilement horizontal à 320 px, toasts annoncés (role=status).
+
+**Contrôle de la v159 (06/12/2026, même audit qu'en v158)** : ✅ points 1 à 7 réglés sur l'accueil (cartes ouvrables
+avec Entrée, focus piégé dans la fenêtre, Échap ferme et rend le focus à la carte, onglets en tablist, plus aucun élément
+cliquable hors clavier, focus visible 3 px). Reste (mineur) :
+- index du blog FR et NL : « libre » orange et lignes `.meta` grises encore sous 4,5 (18 et 17 éléments) ;
+- pied de page de l'accueil : ligne « TVA BE … » (opacity .75) et lien WhatsApp sous 4,5 ;
+- calculateur : 4 menus déroulants sans nom (`<label>` sans `for`) et pas de `<main>`.
+- Pages d'annonce non régénérées en v159 (identiques à v158 : 448) ; 449 annonces en ligne → régénérer en v160.
 
 **Règles ajoutées**
 - Jamais de secret (clé Resend, token Instagram, keystore) dans le site, le dépôt ou le chat.

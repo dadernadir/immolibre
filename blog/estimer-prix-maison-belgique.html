@@ -84,14 +84,14 @@
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a1a;background:#fafafa;line-height:1.7;}
 .container{max-width:780px;margin:0 auto;padding:0 20px;}
 header{background:#1b5e20;padding:24px 20px;text-align:center;}
-header h1{color:#fff;font-size:24px;font-weight:900;}
-header h1 .acc{color:#ffcc02;}
+header h1,header .h1-logo{color:#fff;font-size:24px;font-weight:900;}
+header h1 .acc,header .h1-logo .acc{color:#ffcc02;}
 header p{color:rgba(255,255,255,.85);font-size:11px;letter-spacing:1.5px;margin-top:4px;}
 nav{background:#fff;padding:14px 20px;border-bottom:1px solid #eee;font-size:13px;color:#666;}
 nav a{color:#1b5e20;text-decoration:none;font-weight:700;}
 article{background:#fff;margin:24px auto;padding:32px 28px;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.04);}
 article h1{font-family:'Playfair Display',Georgia,serif;font-size:32px;line-height:1.25;color:#1b5e20;margin-bottom:12px;}
-article .meta{color:#888;font-size:13px;margin-bottom:24px;border-bottom:1px solid #f0f0f0;padding-bottom:16px;}
+article .meta{color:#6b6b6b;font-size:13px;margin-bottom:24px;border-bottom:1px solid #f0f0f0;padding-bottom:16px;}
 article h2{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:#1b5e20;margin:32px 0 14px;border-left:4px solid #ffcc02;padding-left:14px;}
 article h3{font-size:18px;color:#1a1a1a;margin:22px 0 10px;font-weight:800;}
 article p{margin-bottom:14px;font-size:16px;}
@@ -100,7 +100,7 @@ article li{margin-bottom:8px;font-size:16px;}
 article strong{color:#1b5e20;}
 article a{color:#1b5e20;font-weight:700;}
 .cta-box{background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border-left:4px solid #1b5e20;padding:20px;border-radius:12px;margin:24px 0;}
-.cta-box h3{color:#1b5e20;margin-top:0;}
+.cta-box h3,.cta-box h2.cta-titre{font-size:1.17em;color:#1b5e20;margin-top:0;}
 .cta-button{display:inline-block;background:#1b5e20;color:#fff!important;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:800;margin-top:10px;font-size:15px;}
 .cta-button:hover{background:#0d3d10;}
 .warning{background:#fff8e1;border-left:4px solid #ffcc02;padding:16px 20px;border-radius:8px;margin:18px 0;font-size:15px;}
@@ -130,7 +130,7 @@ footer a{color:#ffcc02;}
 <div style="background:#f1f8e9;text-align:right;padding:6px 16px;font-size:13px;"><a href="/nl/blog/waarde-huis-schatten-belgie" hreflang="nl" lang="nl" style="color:#1b5e20;font-weight:700;text-decoration:none;">🇳🇱 Lees in het Nederlands</a></div>
 
 <header>
-  <h1>immo<span class="acc">libre</span></h1>
+  <div class="h1-logo">immo<span class="acc">libre</span></div>
   <p>🇧🇪 L'IMMOBILIER BELGE GRATUIT</p>
 </header>
 
@@ -139,6 +139,7 @@ footer a{color:#ffcc02;}
 </nav>
 
 <div class="container">
+<main>
 <article>
 
 <h1>Comment estimer le prix de sa maison en Belgique en 2026 : le guide complet et gratuit</h1>
@@ -149,7 +150,7 @@ footer a{color:#ffcc02;}
 <p>Une mauvaise estimation est la <strong>première cause d'échec d'une vente immobilière</strong>. Trop cher : les acheteurs fuient. Trop bas : vous perdez des milliers d'euros. Cet article vous donne la <strong>méthode pas-à-pas</strong>, les <strong>prix moyens 2025-2026 par région</strong>, et tous les <strong>critères qui font varier le prix</strong> en Belgique.</p>
 
 <div class="cta-box">
-  <h3>💡 Estimateur gratuit ImmoLibre.be</h3>
+  <h2 class="cta-titre">💡 Estimateur gratuit ImmoLibre.be</h2>
   <p>Vous pouvez aussi utiliser notre <strong>estimateur en ligne</strong> qui calcule automatiquement la valeur de votre bien en fonction du PEB, de la surface, de la commune et des caractéristiques. Résultat en 2 minutes.</p>
   <a href="https://immolibre.be" class="cta-button">📊 Estimer mon bien gratuitement</a>
 </div>
@@ -405,7 +406,7 @@ footer a{color:#ffcc02;}
 </ol>
 
 <div class="cta-box">
-  <h3>🎯 Publiez votre annonce après votre estimation</h3>
+  <h2 class="cta-titre">🎯 Publiez votre annonce après votre estimation</h2>
   <p>Une fois votre prix fixé, publiez votre annonce gratuitement sur <strong>ImmoLibre.be</strong> — la plateforme belge sans commission ni engagement. Visible en 2 minutes, sur Google, sans agence.</p>
   <a href="https://immolibre.be" class="cta-button">🏡 Publier mon annonce gratuitement</a>
 </div>
@@ -482,15 +483,16 @@ footer a{color:#ffcc02;}
 </div>
 
 <div class="cta-box">
-  <h3>🚀 Prêt à passer à l'action ?</h3>
+  <h2 class="cta-titre">🚀 Prêt à passer à l'action ?</h2>
   <p>Une fois votre estimation faite, publiez votre annonce sur <strong>ImmoLibre.be</strong> — 100 % gratuit, sans commission, sans engagement. Visible immédiatement sur Google, contact direct avec les acheteurs.</p>
   <a href="https://immolibre.be" class="cta-button">🏡 Publier mon annonce gratuitement</a>
   <p style="margin-top:12px;font-size:13px;color:#558b56;">💚 Aucune carte bancaire · 100% belge · 2 minutes pour publier</p>
 </div>
 
-<p style="margin-top:32px;font-size:13px;color:#888;font-style:italic;border-top:1px solid #f0f0f0;padding-top:18px;">📌 Cet article est fourni à titre informatif. Les prix indiqués sont basés sur les données Statbel des trimestres 2-3 2025 et peuvent évoluer. Sources : Statbel.fgov.be, Notaire.be, KBC Brussels, Iweps, baromètre des notaires belges (avril 2026).</p>
+<p style="margin-top:32px;font-size:13px;color:#6b6b6b;font-style:italic;border-top:1px solid #f0f0f0;padding-top:18px;">📌 Cet article est fourni à titre informatif. Les prix indiqués sont basés sur les données Statbel des trimestres 2-3 2025 et peuvent évoluer. Sources : Statbel.fgov.be, Notaire.be, KBC Brussels, Iweps, baromètre des notaires belges (avril 2026).</p>
 
 </article>
+</main>
 </div>
 
 <footer>
@@ -505,7 +507,7 @@ footer a{color:#ffcc02;}
      à portée de pouce plutôt que de le forcer à remonter chercher un lien.
      Mobile uniquement (masqué au-dessus de 700px, où le CTA en fin d'article suffit). -->
 <div id="stickyPublishCta">
-  <a href="https://immolibre.be/?utm_source=blog&utm_medium=sticky" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:500px;margin:0 auto;padding:15px;border-radius:14px;background:#f57f17;color:#fff;font-size:15px;font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(245,127,23,.4);">
+  <a href="https://immolibre.be/?utm_source=blog&utm_medium=sticky" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:500px;margin:0 auto;padding:15px;border-radius:14px;background:#b45309;color:#fff;font-size:15px;font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(245,127,23,.4);">
     🏡 Publier mon bien gratuitement
   </a>
 </div>

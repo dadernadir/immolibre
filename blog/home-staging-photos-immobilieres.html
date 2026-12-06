@@ -79,14 +79,14 @@
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a1a;background:#fafafa;line-height:1.7;}
 .container{max-width:780px;margin:0 auto;padding:0 20px;}
 header{background:#1b5e20;padding:24px 20px;text-align:center;}
-header h1{color:#fff;font-size:24px;font-weight:900;}
-header h1 .acc{color:#ffcc02;}
+header h1,header .h1-logo{color:#fff;font-size:24px;font-weight:900;}
+header h1 .acc,header .h1-logo .acc{color:#ffcc02;}
 header p{color:rgba(255,255,255,.85);font-size:11px;letter-spacing:1.5px;margin-top:4px;}
 nav{background:#fff;padding:14px 20px;border-bottom:1px solid #eee;font-size:13px;color:#666;}
 nav a{color:#1b5e20;text-decoration:none;font-weight:700;}
 article{background:#fff;margin:24px auto;padding:32px 28px;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.04);}
 article h1{font-family:'Playfair Display',Georgia,serif;font-size:32px;line-height:1.25;color:#1b5e20;margin-bottom:12px;}
-article .meta{color:#888;font-size:13px;margin-bottom:24px;border-bottom:1px solid #f0f0f0;padding-bottom:16px;}
+article .meta{color:#6b6b6b;font-size:13px;margin-bottom:24px;border-bottom:1px solid #f0f0f0;padding-bottom:16px;}
 article h2{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:#1b5e20;margin:32px 0 14px;border-left:4px solid #ffcc02;padding-left:14px;}
 article h3{font-size:18px;color:#1a1a1a;margin:22px 0 10px;font-weight:800;}
 article p{margin-bottom:14px;font-size:16px;}
@@ -95,7 +95,7 @@ article li{margin-bottom:8px;font-size:16px;}
 article strong{color:#1b5e20;}
 article a{color:#1b5e20;font-weight:700;}
 .cta-box{background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border-left:4px solid #1b5e20;padding:20px;border-radius:12px;margin:24px 0;}
-.cta-box h3{color:#1b5e20;margin-top:0;}
+.cta-box h3,.cta-box h2.cta-titre{font-size:1.17em;color:#1b5e20;margin-top:0;}
 .cta-button{display:inline-block;background:#1b5e20;color:#fff!important;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:800;margin-top:10px;font-size:15px;}
 .cta-button:hover{background:#0d3d10;}
 .warning{background:#fff8e1;border-left:4px solid #ffcc02;padding:16px 20px;border-radius:8px;margin:18px 0;font-size:15px;}
@@ -119,7 +119,7 @@ table tr:nth-child(even){background:#fafafa;}
 .checklist-item:hover{background:rgba(255,255,255,.6);}
 .checklist-item input{margin-top:3px;width:18px;height:18px;accent-color:#1b5e20;cursor:pointer;flex-shrink:0;}
 .checklist-item span{transition:color .15s,text-decoration .15s;}
-.checklist-item input:checked ~ span{color:#888;text-decoration:line-through;}
+.checklist-item input:checked ~ span{color:#6b6b6b;text-decoration:line-through;}
 .checklist-done{display:none;background:#c8e6c9;border-radius:10px;padding:14px 16px;margin-top:8px;font-weight:800;color:#1b5e20;text-align:center;font-size:14.5px;}
 .checklist-done a{color:#0d3d10;text-decoration:underline;}
 .checklist-done.show{display:block;}
@@ -139,7 +139,7 @@ footer a{color:#ffcc02;}
 <div style="background:#f1f8e9;text-align:right;padding:6px 16px;font-size:13px;"><a href="/nl/blog/home-staging-vastgoedfotos" hreflang="nl" lang="nl" style="color:#1b5e20;font-weight:700;text-decoration:none;">🇳🇱 Lees in het Nederlands</a></div>
 
 <header>
-  <h1>immo<span class="acc">libre</span></h1>
+  <div class="h1-logo">immo<span class="acc">libre</span></div>
   <p>🇧🇪 L'IMMOBILIER BELGE GRATUIT</p>
 </header>
 
@@ -148,6 +148,7 @@ footer a{color:#ffcc02;}
 </nav>
 
 <div class="container">
+<main>
 <article>
 
 <h1>Home staging et photos immobilières : comment donner plus de valeur à votre bien</h1>
@@ -158,7 +159,7 @@ footer a{color:#ffcc02;}
 <p>Bonne nouvelle : la plupart de ces techniques ne coûtent rien ou presque. Voici comment donner plus de valeur à votre bien avant de le publier.</p>
 
 <div class="cta-box">
-  <h3>💡 Envie de vendre sans commission d'agence ?</h3>
+  <h2 class="cta-titre">💡 Envie de vendre sans commission d'agence ?</h2>
   <p>Consultez d'abord notre <a href="/blog/vendre-sa-maison-sans-agence-belgique">guide complet pour vendre sans agence en Belgique</a> — documents obligatoires, prix médians, étapes.</p>
 </div>
 
@@ -302,13 +303,14 @@ footer a{color:#ffcc02;}
 <p>De bonnes photos et un home staging léger ne coûtent presque rien, mais changent complètement la façon dont votre annonce est perçue. Combinez ces conseils avec notre <a href="/blog/vendre-sa-maison-sans-agence-belgique">guide pour vendre sans agence</a> pour mettre toutes les chances de votre côté.</p>
 
 <div class="cta-box">
-  <h3>🚀 Publiez votre annonce maintenant — gratuitement</h3>
+  <h2 class="cta-titre">🚀 Publiez votre annonce maintenant — gratuitement</h2>
   <p>ImmoLibre.be est la plateforme immobilière belge nouvelle génération : 100 % gratuite, sans commission, sécurisée, avec contact direct entre vendeurs et acheteurs.</p>
   <a href="https://immolibre.be" class="cta-button">🏡 Publier mon annonce gratuitement</a>
   <p style="margin-top:12px;font-size:13px;color:#558b56;">💚 Aucun engagement · Aucune carte bancaire · 100% belge</p>
 </div>
 
 </article>
+</main>
 </div>
 
 <footer>
@@ -369,7 +371,7 @@ footer a{color:#ffcc02;}
      à portée de pouce plutôt que de le forcer à remonter chercher un lien.
      Mobile uniquement (masqué au-dessus de 700px, où le CTA en fin d'article suffit). -->
 <div id="stickyPublishCta">
-  <a href="https://immolibre.be/?utm_source=blog&utm_medium=sticky" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:500px;margin:0 auto;padding:15px;border-radius:14px;background:#f57f17;color:#fff;font-size:15px;font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(245,127,23,.4);">
+  <a href="https://immolibre.be/?utm_source=blog&utm_medium=sticky" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:500px;margin:0 auto;padding:15px;border-radius:14px;background:#b45309;color:#fff;font-size:15px;font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(245,127,23,.4);">
     🏡 Publier mon bien gratuitement
   </a>
 </div>

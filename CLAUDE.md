@@ -2,7 +2,7 @@
 
 Fichier lu automatiquement par Claude Code au démarrage d'une session sur ce dépôt.
 À coller aussi en début de conversation Claude classique pour donner le contexte.
-Dernière mise à jour : 23/11/2026.
+Dernière mise à jour : 06/12/2026.
 
 ## Le projet
 
@@ -27,7 +27,38 @@ Dernière mise à jour : 23/11/2026.
 5. Ne jamais mettre de secret (mot de passe, keystore, clé API privée) dans le site ou le dépôt.
    La clé Supabase publique (anon) présente dans `index.html` est normale.
 
-## Version actuelle : v153 (déployée, en ligne le 23/11/2026)
+## ⚠️ Version en ligne : v158 (point du 06/12/2026) — prochaine : v159
+
+- **Toujours repartir du zip `immolibre-deploy-v158.zip`.** `sw.js` : `CACHE_NAME = 'immolibre-v158'`, à monter à chaque version.
+- ⚠️ Les fichiers du site dans CE dépôt sont encore en **v153** : ne pas s'en servir comme base tant que le zip v158 n'y est pas.
+- v158 = v155 + script `tools/patch_v156_insta.py` (+ `tools/insta_admin.js`) (ces outils ne sont pas encore dans ce dépôt).
+
+| Version | Contenu |
+|---|---|
+| v154 | Codes postaux étrangers (format par pays). |
+| v155 | Article SEO « vendre sa maison de gré à gré » + sitemap. |
+| v156 | Onglet admin **📸 Insta** (file Instagram, couverture canvas, validation). |
+| v157 | Bouton collant « Publier mon bien » masqué dans l'admin (il recouvrait les boutons). |
+| v158 | Bouton **📱 TikTok** (photos + texte copié) + suivi auto du statut de publication. |
+
+**Supabase, ajouté côté serveur**
+- Table `instagram_file` (RLS admin) + bucket public `instagram` (écriture/lecture admin).
+- Fonctions SQL : `instagram_publiable`, `instagram_legende`, `instagram_preparer`.
+- Edge function `instagram-publier` (secret `INSTAGRAM_TOKEN` : jamais dans le code, le dépôt ni le chat).
+- Crons : `instagram-preparer` 08:00 UTC, `instagram-publier` 17:30 UTC (18h30 l'hiver).
+- Colonne `annonces.bloquee_admin` + trigger `trg_protege_blocage_admin` : une annonce mise **hors ligne par l'admin**
+  ne peut plus être remise en ligne par son propriétaire ; l'admin la débloque en la repassant « disponible ».
+  (Règle le point « un propriétaire peut remettre en Disponible une annonce hors ligne ».) #793 bloquée.
+- Edge function `relance-inscrits` + cron quotidien 10:00 UTC.
+
+**Règles ajoutées**
+- Jamais de secret (clé Resend, token Instagram, keystore) dans le site, le dépôt ou le chat.
+- Toujours confirmer avant une suppression définitive. Ne rien supprimer dans `originaux/`.
+- Pas d'annonce d'agence sur les réseaux sans **abonnement + accord écrit** (accord connu : La Priorité Immobilière).
+- Nadir envoie lui-même les messages ; ne pas toucher au budget Meta sans son accord.
+- Répondre en français.
+
+## Historique (v126 → v153)
 
 Le dépôt GitHub (branche `ccr-f1381ce0-0y9wxt`) contient les fichiers du site en **v153** (identiques au zip v153).
 `tools/gen_annonces.py` est dans le dépôt (avec l'échappement `\u003c` du JSON-LD ajouté le 22/10).
@@ -125,8 +156,7 @@ Meta : paiement refusé, compte pub suspendu (carte à mettre à jour + vérific
 même adresse. Originaux sauvegardés dans `photos/originaux/` (bucket **public** : ils restent téléchargeables par
 quiconque devine l'adresse, avec leurs métadonnées éventuelles, dont la position GPS des photos de téléphone).
 → Décision de Nadir (23/11) : conserver `originaux/` comme sauvegarde (voir « contrôle de la v153 »).
-⚠️ Un propriétaire peut remettre lui-même en « Disponible » une annonce passée `hors_ligne` par l'admin
-(sans conséquence tant que ce sont les annonces du compte admin ; à bloquer avant de retirer l'annonce d'un autre membre).
+✅ Réglé (v158 côté serveur) : `bloquee_admin` + `trg_protege_blocage_admin` empêchent le propriétaire de remettre en ligne une annonce retirée par l'admin.
 
 **Check-up « publications ratées » (23/11/2026, journaux Supabase du 24/10 au 23/11)**
 - ≈ 110 annonces publiées ; **2 membres bloqués** (16/11 : 8 essais ; 19/11 : 4 essais), tous deux sur iPhone Safari,

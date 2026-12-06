@@ -27,10 +27,11 @@ Dernière mise à jour : 06/12/2026.
 5. Ne jamais mettre de secret (mot de passe, keystore, clé API privée) dans le site ou le dépôt.
    La clé Supabase publique (anon) présente dans `index.html` est normale.
 
-## ⚠️ Version en ligne : v159 (point du 06/12/2026) — prochaine : v160
+## ⚠️ Version en ligne : v160 (point du 06/12/2026) — prochaine : v161
 
-- **Toujours repartir du zip `immolibre-deploy-v159.zip`.** `sw.js` : `CACHE_NAME = 'immolibre-v159'`, à monter à chaque version.
-- Les fichiers du site dans ce dépôt sont en **v159** (identiques au zip v159, synchronisés le 06/12/2026).
+- **Toujours repartir du zip `immolibre-deploy-v160.zip`.** `sw.js` : `CACHE_NAME = 'immolibre-v160'`, à monter à chaque version.
+- Les fichiers du site dans ce dépôt sont en **v160** (identiques au zip v160, synchronisés le 06/12/2026). Détail : `POINT-VERSION-v160.md`.
+- Deux sessions travaillent en parallèle (zips d'un côté, branche GitHub de l'autre) : toujours partir du dernier zip déployé.
 - v159 = v155 + `tools/patch_v156_insta.py` (+ `insta_admin.js`) puis `tools/patch_v159_a11y.py` (+ `a11y.js`) (ces outils ne sont pas encore dans ce dépôt).
 
 | Version | Contenu |
@@ -40,6 +41,7 @@ Dernière mise à jour : 06/12/2026.
 | v156 | Onglet admin **📸 Insta** (file Instagram, couverture canvas, validation). |
 | v157 | Bouton collant « Publier mon bien » masqué dans l'admin (il recouvrait les boutons). |
 | v158 | Bouton **📱 TikTok** (photos + texte copié) + suivi auto du statut de publication. |
+| v160 | Corrections SEO : 449 pages d'annonce (= en ligne), titres uniques (ch. · m² · prix), 301 gré à gré, `og-immolibre.jpg`, un seul h1, `lastmod`, `suppression-compte` en noindex. |
 | v159 | Accessibilité : cartes et liens au clavier, fenêtres (Échap, focus, titre), contrastes (orange #b45309, gris #6b6b6b), menus et onglets nommés, focus visible, blog avec `<main>` et titres corrigés. |
 
 **Supabase, ajouté côté serveur**
@@ -74,7 +76,7 @@ cliquable hors clavier, focus visible 3 px). Reste (mineur) :
 - Pages d'annonce non régénérées en v159 (identiques à v158 : 448) ; 449 annonces en ligne → régénérer en v160.
 
 **Audit SEO de la v159 (06/12/2026, contrôle des 482 pages + sitemaps)** — rien de cassé (liens internes, canonical,
-JSON-LD, sitemaps → pages existantes, robots.txt OK). À corriger en v160 (proposé, pas fait) :
+JSON-LD, sitemaps → pages existantes, robots.txt OK). → ✅ corrigé en v160 sauf : descriptions NL > 160, titres de blog > 65, version NL du gré à gré (voir `POINT-VERSION-v160.md`).
 - 🔴 Visites Google en baisse : ≈ 160/semaine en oct.–nov. → 103 puis 96 les 2 dernières semaines (`visit_sources`,
   qui n'enregistre que l'accueil : pas de détail par page). À croiser avec Search Console (Nadir).
 - 🔴 Pages d'annonce non régénérées (448 pages / 449 en ligne).

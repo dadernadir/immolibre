@@ -72,6 +72,12 @@
 
 # ─── Canonicalisation URLs : .html → version sans extension ───
 [[redirects]]
+  from = "/blog/vendre-maison-gre-a-gre-belgique.html"
+  to = "/blog/vendre-maison-gre-a-gre-belgique"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/blog/vendre-sa-maison-sans-agence-belgique.html"
   to = "/blog/vendre-sa-maison-sans-agence-belgique"
   status = 301

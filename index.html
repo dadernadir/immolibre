@@ -288,7 +288,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
 .skeleton-tags{display:flex;gap:8px;margin-top:12px;}
 .skeleton-tag{height:22px;width:60px;border-radius:20px;background:linear-gradient(90deg,#eef2ee 0%,#f8faf8 50%,#eef2ee 100%);background-size:800px 100%;animation:skeletonShimmer 1.4s infinite linear;}
 </style>
-<script id="static-annonces">window.__STATIC_ANNONCES=new Set([50,94,98,99,100,102,106,108,110,112,113,114,115,116,118,119,123,124,125,126,127,128,130,132,134,135,136,137,138,142,163,164,180,182,189,190,191,192,193,194,195,196,197,198,200,201,203,204,205,219,220,233,234,235,236,237,241,242,243,245,246,247,248,256,257,275,292,296,297,298,299,301,303,304,305,306,307,308,309,310,311,312,314,315,316,317,318,319,320,321,322,326,327,328,329,333,337,345,346,347,348,353,354,355,356,357,358,359,361,362,363,365,366,368,372,373,375,376,377,378,379,380,381,382,383,384,385,387,388,389,390,393,394,395,396,397,398,399,400,401,402,404,405,406,407,408,409,410,411,413,414,416,419,420,421,422,424,426,428,429,431,436,437,438,439,440,444,447,448,449,450,451,452,453,455,456,458,459,460,461,462,463,464,465,466,467,468,469,472,473,474,475,477,479,481,483,484,486,488,489,490,491,492,493,494,495,496,497,498,499,500,502,505,507,508,509,510,511,512,513,514,515,516,517,518,522,526,528,530,533,535,537,538,540,541,543,544,545,546,547,548,550,551,552,553,555,556,557,558,559,560,561,562,563,564,565,569,570,571,573,574,575,576,577,578,579,580,581,582,583,585,586,587,588,589,590,591,592,593,594,595,597,599,600,601,602,603,604,605,606,607,608,609,610,611,612,613,614,615,616,617,618,619,620,621,624,625,627,628,629,630,631,634,636,637,638,639,640,641,642,643,644,650,652,653,654,655,657,658,659,660,662,663,670,672,674,675,677,678,680,682,683,684,685,686,687,688,689,690,691,692,693,694,695,696,698,699,700,701,702,703,704,705,707,708,709,710,711,712,713,714,715,716,718,719,720,721,722,723,724,725,726,727,728,729,730,731,734,736,737,738,739,741,742,743,744,745,746,747,748,749,750,751,752,753,754,756,757,758,759,770,771,772,773,774,775,776,777,778,784,785]);</script>
+<script id="static-annonces">window.__STATIC_ANNONCES=new Set([50,94,98,99,100,102,106,108,110,112,113,114,115,116,118,119,123,124,125,126,127,128,130,132,134,135,136,137,138,142,163,164,180,182,189,190,191,192,193,194,195,196,197,198,200,201,203,204,205,219,220,233,234,235,236,237,241,242,243,245,246,247,248,256,257,275,292,296,297,298,299,301,303,304,305,306,307,308,309,310,311,312,314,315,316,317,318,319,320,321,322,326,327,328,329,333,337,345,346,347,348,353,354,355,356,357,358,359,361,362,363,365,366,368,372,373,375,376,377,378,379,380,381,382,383,384,385,387,388,389,390,393,394,395,396,397,398,399,400,401,402,404,405,406,407,408,409,410,411,413,414,416,419,420,421,422,424,426,428,429,431,436,437,438,439,440,444,447,448,449,450,451,452,453,455,456,458,459,460,461,462,463,464,465,466,467,468,469,472,473,474,475,477,479,481,483,484,486,488,489,490,491,492,493,494,495,496,497,498,499,500,502,505,507,508,509,510,511,512,513,514,515,516,517,518,526,528,530,533,535,537,538,540,541,543,544,545,546,547,548,550,551,552,553,555,556,557,558,559,560,561,562,563,564,565,569,570,571,573,574,575,576,577,578,579,580,581,582,583,585,586,587,588,589,590,591,592,593,594,595,597,599,600,601,602,603,604,605,606,607,608,609,610,611,612,613,614,615,616,617,618,619,620,621,624,625,627,628,629,630,631,634,636,637,638,639,640,641,642,643,644,650,652,653,655,657,658,659,660,662,663,670,672,674,675,677,678,680,682,683,684,685,686,687,688,689,690,691,692,693,694,695,696,698,699,700,702,703,704,705,707,708,709,710,711,712,713,714,715,716,719,720,721,722,723,724,725,726,727,728,729,730,731,734,736,737,738,739,742,743,744,745,746,747,748,749,750,752,754,756,757,758,759,770,771,772,773,774,775,776,777,778,784,785,786,787,788,789,790,791,793,794,795,796,797,798,799,800,801,804,805,806,807,808,810,811,812,814,815,816,817,818,819,820,821,822,823,824]);</script>
 </head>
 <body>
 <!-- Container pour les toasts -->
@@ -327,6 +327,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
      On le cache dès qu'une fenêtre overlay est ouverte (édition, boost, etc.). */
   body:has(.overlay:not(.hidden)) #stickyPublishCta{ display:none !important; }
   body:has(#page-compte:not(.hidden)) #stickyPublishCta{ display:none !important; }
+  body:has(#page-admin:not(.hidden)) #stickyPublishCta{ display:none !important; } /* v157 : admin */
 </style>
 <div id="appLoader" style="position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .4s;">
   <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:32px;color:#1b5e20;letter-spacing:-1px;margin-bottom:8px;">immo<span style="color:#f57f17;">libre</span></div>
@@ -2105,6 +2106,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
     <button id="adminTab-utilisateurs" onclick="switchAdminTab('utilisateurs')" style="flex:1;padding:9px 3px;border:none;background:#fff;color:#666;font-size:11px;font-weight:700;cursor:pointer;">👥 Membres</button>
     <button id="adminTab-signalements" onclick="switchAdminTab('signalements')" style="flex:1;padding:9px 3px;border:none;background:#fff;color:#666;font-size:11px;font-weight:700;cursor:pointer;">🚩 Signal.</button>
     <button id="adminTab-contacts" onclick="switchAdminTab('contacts')" style="flex:1;padding:9px 3px;border:none;background:#fff;color:#666;font-size:11px;font-weight:700;cursor:pointer;">✉️ Contact</button>
+    <button id="adminTab-insta" onclick="switchAdminTab('insta')" style="flex:1;padding:9px 3px;border:none;background:#fff;color:#666;font-size:11px;font-weight:700;cursor:pointer;">📸 Insta</button>
   </div>
 
   <!-- ✉️ v141 : messages du formulaire de contact + inscriptions testeurs Android -->
@@ -2115,6 +2117,20 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
       <button onclick="loadAdminContacts()" style="padding:8px 14px;border-radius:10px;border:none;background:#1b5e20;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">🔄</button>
     </div>
     <div id="adminContactsList"></div>
+  </div>
+
+  <!-- 📸 v156 : file de publication Instagram -->
+  <div id="adminInsta" class="hidden">
+    <div style="background:#f1f8e9;border:1.5px solid #c8e6c9;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:12px;color:#2e7d32;line-height:1.55;">
+      📸 Chaque matin, une annonce <strong>disponible</strong>, de <strong>particulier</strong>, avec l'accord <strong>réseaux sociaux</strong> est proposée ici.
+      Rien n'est publié sans ton ✅. Une annonce validée part sur Instagram à <strong>18h30</strong>.
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;">
+      <input id="igRef" inputmode="numeric" placeholder="N° d'annonce (ex. 825)" style="flex:1;padding:10px 12px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:13px;"/>
+      <button onclick="igProposer()" style="padding:10px 14px;border-radius:10px;border:none;background:#1b5e20;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">➕ Proposer</button>
+      <button onclick="loadAdminInsta()" style="padding:10px 14px;border-radius:10px;border:none;background:#1b5e20;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">🔄</button>
+    </div>
+    <div id="adminInstaList"></div>
   </div>
 
   <!-- LISTE ANNONCES ADMIN -->
@@ -4696,9 +4712,20 @@ async function submitAnnonce(){
   const typeVal = document.getElementById("f_type")?.value || "vente";
   const surfaceVal = +(document.getElementById("f_surface")?.value || 0);
   const sanityErrors = [];
-  // Code postal belge : 4 chiffres, 1000-9999
-  if(!/^[1-9]\d{3}$/.test(String(zip).trim())){
-    sanityErrors.push("le code postal doit être un nombre belge valide (1000-9999)");
+  // 🌍 v154 : format du code postal selon le pays du bien
+  const FORMATS_CP = {
+    BE: [/^[1-9]\d{3}$/,             "le code postal belge doit avoir 4 chiffres (1000-9999)"],
+    FR: [/^\d{5}$/,                  "le code postal français doit avoir 5 chiffres (ex. 07100)"],
+    ES: [/^\d{5}$/,                  "le code postal espagnol doit avoir 5 chiffres (ex. 12593)"],
+    IT: [/^\d{5}$/,                  "le code postal italien doit avoir 5 chiffres (ex. 00184)"],
+    MA: [/^\d{5}$/,                  "le code postal marocain doit avoir 5 chiffres (ex. 20000)"],
+    LU: [/^(L-?)?\d{4}$/i,           "le code postal luxembourgeois doit avoir 4 chiffres (ex. 1009)"],
+    NL: [/^\d{4}\s?[A-Za-z]{2}$/,    "le code postal néerlandais doit être du type 1012 AB"],
+    PT: [/^\d{4}(-?\d{3})?$/,        "le code postal portugais doit être du type 1000-001"],
+  };
+  const fmtCp = FORMATS_CP[pays] || [/^[A-Za-z0-9][A-Za-z0-9 -]{1,9}$/, "le code postal semble invalide"];
+  if(!fmtCp[0].test(String(zip).trim())){
+    sanityErrors.push(fmtCp[1]);
   }
   // Prix cohérent selon vente/location
   if(typeVal === 'vente' && +price < 1000){
@@ -9974,7 +10001,12 @@ function onPaysChange(){
   const estBE = code === 'BE';
   const zipEl = document.getElementById("f_zip");
   const cityEl = document.getElementById("f_city");
-  if(zipEl)  zipEl.placeholder  = estBE ? "ex: 1000" : "code postal local";
+  const EXEMPLES_CP = { BE:"ex: 1000", FR:"ex: 07100", ES:"ex: 12593", IT:"ex: 00184", MA:"ex: 20000", LU:"ex: 1009", NL:"ex: 1012 AB", PT:"ex: 1000-001" };
+  if(zipEl){
+    zipEl.placeholder = EXEMPLES_CP[code] || "code postal local";
+    zipEl.inputMode = (code === 'NL' || code === 'XX') ? 'text' : 'numeric'; // 🌍 v154 : NL a des lettres
+    zipEl.style.borderColor = "#e0e0e0";
+  }
   if(cityEl) cityEl.placeholder = estBE ? "ex: Bruxelles" : "ex: Playa de Moncofa";
   // L'autocomplétion ne connaît que les communes belges : on la referme hors Belgique.
   if(!estBE){ const dd = document.getElementById("cityDropdown"); if(dd) dd.classList.add("hidden"); }
@@ -10299,6 +10331,412 @@ if(window.IMMO_ANDROID_APP){
     if(bc){ bc.style.background = '#fff'; bc.style.color = '#666'; }
     if(pc) pc.classList.add('hidden');
     return _switch(tab);
+  };
+})();
+</script>
+
+<!-- 📸 v156 : publication Instagram des annonces autorisées (validation par l'admin) -->
+<script>
+(function(){
+  var IG_W = 1080, IG_H = 1350, MAX_PHOTOS = 9;
+  var _igAnnonces = {};   // annonce_id -> annonce
+  var _igChoix = {};      // file_id -> [index photos cochées]
+  var _igFile = {};       // file_id -> ligne de la file
+  var _igTk = {};         // file_id -> { files, texte } préparés pour TikTok
+
+  function e(s){ return (typeof esc === 'function') ? esc(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function prixTxt(a){
+    var n = Math.round(Number(a.price) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return n + (a.type === 'location' ? ' €/mois' : ' €');
+  }
+  function detailsTxt(a){
+    var d = [];
+    if (a.rooms > 0) d.push(a.rooms + ' ch.');
+    if (a.surface > 0) d.push(Math.round(a.surface) + ' m²');
+    if (a.terrain > 0) d.push('terrain ' + Math.round(a.terrain) + ' m²');
+    if (a.peb) d.push('PEB ' + String(a.peb).toUpperCase());
+    return d.join('  ·  ');
+  }
+  function chargerImg(url){
+    return new Promise(function(res, rej){
+      var i = new Image();
+      i.crossOrigin = 'anonymous';
+      i.onload = function(){ res(i); };
+      i.onerror = function(){ rej(new Error('photo illisible : ' + url)); };
+      i.src = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'ig=1';
+    });
+  }
+  function recadrer(ctx, img){
+    var r = Math.max(IG_W / img.width, IG_H / img.height);
+    var w = img.width * r, h = img.height * r;
+    ctx.drawImage(img, (IG_W - w) / 2, (IG_H - h) / 2, w, h);
+  }
+  async function canvasPhoto(url){
+    var c = document.createElement('canvas'); c.width = IG_W; c.height = IG_H;
+    var x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, IG_W, IG_H);
+    recadrer(x, await chargerImg(url));
+    return c;
+  }
+  function rrect(x, X, Y, W, H, R){
+    x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R);
+    x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath();
+  }
+  function texteAjuste(x, txt, poids, taille, maxW){
+    var t = taille;
+    do { x.font = poids + ' ' + t + 'px Arial, Helvetica, sans-serif'; t -= 2; } while (x.measureText(txt).width > maxW && t > 20);
+  }
+  async function canvasCouverture(a){
+    var c = await canvasPhoto(a.photos[0]);
+    var x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 0, 380);
+    g.addColorStop(0, 'rgba(0,0,0,.70)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g; x.fillRect(0, 0, IG_W, 380);
+    g = x.createLinearGradient(0, IG_H - 640, 0, IG_H);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.45, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,.88)');
+    x.fillStyle = g; x.fillRect(0, IG_H - 640, IG_W, 640);
+    x.textBaseline = 'top'; x.textAlign = 'left';
+    // logo
+    x.font = '900 70px Arial, Helvetica, sans-serif';
+    x.fillStyle = '#ffffff'; x.fillText('immo', 60, 56);
+    var w1 = x.measureText('immo').width;
+    x.fillStyle = '#ffb300'; x.fillText('libre', 60 + w1, 56);
+    var w2 = x.measureText('libre').width;
+    x.fillStyle = '#ffffff'; x.fillText('.be', 60 + w1 + w2, 56);
+    x.font = '600 32px Arial, Helvetica, sans-serif'; x.fillStyle = 'rgba(255,255,255,.92)';
+    x.fillText("L'immobilier belge sans commission", 62, 140);
+    // étiquette À VENDRE / À LOUER
+    var lab = a.type === 'location' ? 'À LOUER' : 'À VENDRE';
+    var kind = (a.kind || '').trim();
+    if (kind) lab = kind.toUpperCase() + ' ' + lab;
+    texteAjuste(x, lab, '900', 42, IG_W - 180);
+    var lw = x.measureText(lab).width + 60;
+    rrect(x, 60, IG_H - 500, lw, 78, 39); x.fillStyle = a.type === 'location' ? '#1565c0' : '#1b5e20'; x.fill();
+    x.fillStyle = '#ffffff'; x.fillText(lab, 90, IG_H - 482);
+    // prix
+    x.fillStyle = '#ffffff'; texteAjuste(x, prixTxt(a), '900', 104, IG_W - 120);
+    x.fillText(prixTxt(a), 60, IG_H - 400);
+    // ville + détails
+    var ville = (a.city || '').trim();
+    texteAjuste(x, ville, '800', 54, IG_W - 120); x.fillText(ville, 60, IG_H - 272);
+    var det = detailsTxt(a);
+    if (det){ x.fillStyle = 'rgba(255,255,255,.92)'; texteAjuste(x, det, '600', 38, IG_W - 120); x.fillText(det, 60, IG_H - 200); }
+    // bandeau bas
+    rrect(x, 60, IG_H - 130, IG_W - 120, 76, 38); x.fillStyle = '#ffb300'; x.fill();
+    x.fillStyle = '#1b1b1b'; x.textAlign = 'center';
+    texteAjuste(x, 'Contact direct · 0 € de commission · Réf. #' + a.id, '800', 34, IG_W - 180);
+    x.fillText('Contact direct · 0 € de commission · Réf. #' + a.id, IG_W / 2, IG_H - 110);
+    x.textAlign = 'left';
+    return c;
+  }
+  function versJpeg(c){ return new Promise(function(res, rej){ c.toBlob(function(b){ b ? res(b) : rej(new Error('conversion JPEG impossible')); }, 'image/jpeg', 0.9); }); }
+
+  function msg(id, html, couleur){
+    var el = document.getElementById('igMsg-' + id);
+    if (el){ el.innerHTML = html; el.style.color = couleur || '#555'; }
+  }
+  function bouton(txt, onclick, fond, couleur){
+    return '<button onclick="' + onclick + '" style="padding:9px 12px;border-radius:10px;border:none;background:' + fond + ';color:' + (couleur || '#fff') + ';font-size:12px;font-weight:800;cursor:pointer;">' + txt + '</button>';
+  }
+  function quand(d){ try { return new Date(d).toLocaleString('fr-BE', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }); } catch(_) { return ''; } }
+
+  function carte(f){
+    var a = _igAnnonces[f.annonce_id];
+    if (!a) return '<div style="padding:12px;border:1px solid #eee;border-radius:12px;margin-bottom:12px;">Annonce #' + f.annonce_id + ' introuvable ' + bouton('Retirer', 'igPasser(' + f.id + ',false)', '#9e9e9e') + '</div>';
+    var photos = (a.photos || []);
+    if (!_igChoix[f.id]) _igChoix[f.id] = photos.map(function(_, i){ return i; }).slice(1, 1 + MAX_PHOTOS);
+    var statut = {
+      propose: '🟡 À valider',
+      valide: '🟢 Validée : part à 18h30',
+      en_cours: '⏳ Publication en cours…',
+      erreur: '🔴 Erreur',
+    }[f.statut] || f.statut;
+    var modifiable = f.statut === 'propose';
+    var vignettes = photos.map(function(u, i){
+      if (i === 0) return '';
+      var coche = _igChoix[f.id].indexOf(i) >= 0;
+      return '<label style="position:relative;display:inline-block;margin:0 6px 6px 0;cursor:' + (modifiable ? 'pointer' : 'default') + ';">' +
+        '<img src="' + e(u) + '" style="width:64px;height:80px;object-fit:cover;border-radius:8px;opacity:' + (coche ? 1 : .35) + ';"/>' +
+        (modifiable ? '<input type="checkbox" ' + (coche ? 'checked' : '') + ' onchange="igCocher(' + f.id + ',' + i + ',this.checked)" style="position:absolute;top:4px;left:4px;"/>' : '') +
+      '</label>';
+    }).join('');
+    var boutons = '';
+    var tk = ' ' + bouton('📱 TikTok', 'igTiktok(' + f.id + ')', '#000000');
+    if (f.statut === 'propose') {
+      boutons = bouton('✅ Valider (18h30)', 'igValider(' + f.id + ',false)', '#1b5e20') + ' ' +
+                bouton('🚀 Publier maintenant', 'igValider(' + f.id + ',true)', '#e65100') + ' ' +
+                bouton('❌ Passer', 'igPasser(' + f.id + ',true)', '#9e9e9e') + tk;
+    } else if (f.statut === 'valide') {
+      boutons = bouton('🚀 Publier maintenant', 'igPublier(' + f.id + ')', '#e65100') + ' ' +
+                bouton('↩️ Annuler la validation', 'igAnnulerValidation(' + f.id + ')', '#9e9e9e') + tk;
+    } else if (f.statut === 'erreur') {
+      boutons = bouton('🔁 Réessayer', 'igReessayer(' + f.id + ')', '#e65100') + ' ' +
+                bouton('❌ Abandonner', 'igPasser(' + f.id + ',false)', '#9e9e9e') + tk;
+    }
+    return '<div style="border:1.5px solid #e0e0e0;border-radius:14px;padding:14px;margin-bottom:14px;background:#fff;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">' +
+        '<strong style="font-size:14px;">' + statut + ' · Réf. #' + a.id + ' · ' + e(a.city || '') + '</strong>' +
+        '<a href="/?annonce=' + a.id + '" target="_blank" style="font-size:12px;color:#1b5e20;font-weight:700;">Voir l\'annonce ↗</a>' +
+      '</div>' +
+      '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;">' +
+        '<div><div style="font-size:11px;color:#888;margin-bottom:4px;">Couverture</div><img id="igCouv-' + f.id + '" style="width:160px;height:200px;object-fit:cover;border-radius:10px;background:#eee;"/></div>' +
+        '<div style="flex:1;min-width:220px;">' +
+          '<div style="font-size:11px;color:#888;margin-bottom:4px;">Photos suivantes (' + (modifiable ? 'décoche celles à retirer, 9 max' : 'carrousel') + ')</div>' +
+          '<div>' + (vignettes || '<span style="font-size:12px;color:#888;">Une seule photo : la couverture</span>') + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="font-size:11px;color:#888;margin:10px 0 4px;">Légende</div>' +
+      '<textarea id="igLeg-' + f.id + '" ' + (modifiable ? '' : 'readonly') + ' rows="9" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1.5px solid #e0e0e0;font-size:13px;font-family:inherit;">' + e(f.legende) + '</textarea>' +
+      (f.erreur ? '<div style="font-size:12px;color:#c62828;margin-top:6px;">⚠️ ' + e(f.erreur) + '</div>' : '') +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' + boutons + '</div>' +
+      '<div id="igMsg-' + f.id + '" style="font-size:12px;margin-top:8px;"></div>' +
+    '</div>';
+  }
+
+  async function loadAdminInsta(){
+    var box = document.getElementById('adminInstaList');
+    if (!box) return;
+    box.innerHTML = '<p style="text-align:center;color:#888;padding:20px;">Chargement…</p>';
+    var r = await sbClient.from('instagram_file').select('*').order('cree_le', { ascending: false }).limit(40);
+    if (r.error){ box.innerHTML = '<p style="color:#c62828;">Erreur : ' + e(r.error.message) + '</p>'; return; }
+    var file = r.data || [];
+    _igFile = {}; file.forEach(function(f){ _igFile[f.id] = f; });
+    var ids = file.map(function(f){ return f.annonce_id; });
+    _igAnnonces = {};
+    if (ids.length){
+      var ra = await sbClient.from('annonces').select('id,type,kind,price,city,rooms,surface,terrain,peb,photos,status,autorise_reseaux').in('id', ids);
+      (ra.data || []).forEach(function(a){ _igAnnonces[a.id] = a; });
+    }
+    var actifs = file.filter(function(f){ return ['propose','valide','en_cours','erreur'].indexOf(f.statut) >= 0; });
+    var histo = file.filter(function(f){ return ['publie','ignore'].indexOf(f.statut) >= 0; }).slice(0, 15);
+    var html = actifs.length ? actifs.map(carte).join('') :
+      '<p style="text-align:center;color:#888;padding:16px;">Aucune annonce en attente. Une nouvelle est proposée chaque matin à 9h, ou propose-en une ci-dessus.</p>';
+    if (histo.length){
+      html += '<h4 style="font-size:14px;color:#1b5e20;margin:18px 0 8px;">Historique</h4>' + histo.map(function(f){
+        var a = _igAnnonces[f.annonce_id] || {};
+        return '<div style="font-size:12px;padding:8px 10px;border-bottom:1px solid #eee;">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;">' +
+            '<span>' + (f.statut === 'publie' ? '✅ Publiée' : '⏭️ Passée') + ' · #' + f.annonce_id + ' ' + e(a.city || '') + '</span>' +
+            '<span>' + (f.permalink ? '<a href="' + e(f.permalink) + '" target="_blank" style="color:#1b5e20;font-weight:700;">Voir sur Instagram ↗</a> · ' : '') + quand(f.publie_le || f.cree_le) +
+            (f.statut === 'publie' && _igAnnonces[f.annonce_id] ? ' ' + bouton('📱 TikTok', 'igTiktok(' + f.id + ')', '#000000') : '') + '</span>' +
+          '</div>' +
+          '<div id="igMsg-' + f.id + '" style="font-size:12px;margin-top:6px;"></div>' +
+        '</div>';
+      }).join('');
+    }
+    box.innerHTML = html;
+    // aperçus des couvertures
+    actifs.forEach(async function(f){
+      var a = _igAnnonces[f.annonce_id]; var img = document.getElementById('igCouv-' + f.id);
+      if (!a || !img || !(a.photos || []).length) return;
+      try { var c = await canvasCouverture(a); img.src = c.toDataURL('image/jpeg', 0.7); }
+      catch(err){ msg(f.id, '⚠️ Couverture impossible : ' + e(err.message), '#c62828'); }
+    });
+  }
+  window.loadAdminInsta = loadAdminInsta;
+
+  window.igCocher = function(id, i, on){
+    var l = _igChoix[id] || [];
+    if (on && l.indexOf(i) < 0){
+      if (l.length >= MAX_PHOTOS){ alert('9 photos maximum en plus de la couverture.'); loadAdminInsta(); return; }
+      l.push(i); l.sort(function(p, q){ return p - q; });
+    }
+    if (!on) l = l.filter(function(k){ return k !== i; });
+    _igChoix[id] = l;
+  };
+
+  async function preparerImages(f){
+    var a = _igAnnonces[f.annonce_id];
+    if (!a) throw new Error('annonce introuvable, rafraîchis la page');
+    // Une image à la fois (fabriquer → convertir → envoyer → libérer) : léger pour un téléphone.
+    var sources = [null].concat((_igChoix[f.id] || []).map(function(i){ return a.photos[i]; }).filter(Boolean));
+    var urls = [], stamp = Date.now();
+    for (var n = 0; n < sources.length; n++){
+      msg(f.id, '⏳ Préparation des images ' + (n + 1) + '/' + sources.length + '… (ne quitte pas la page)');
+      var c = n === 0 ? await canvasCouverture(a) : await canvasPhoto(sources[n]);
+      var blob = await versJpeg(c);
+      c.width = 1; c.height = 1; c = null;
+      var chemin = 'f' + f.id + '/' + stamp + '-' + n + '.jpg';
+      var up = await sbClient.storage.from('instagram').upload(chemin, blob, { contentType: 'image/jpeg', upsert: true });
+      if (up.error) throw new Error('envoi image : ' + up.error.message);
+      urls.push(sbClient.storage.from('instagram').getPublicUrl(chemin).data.publicUrl);
+    }
+    return urls;
+  }
+
+  async function publierMaintenant(id){
+    msg(id, '⏳ Publication sur Instagram… (jusqu\'à 1 minute)');
+    var r = await sbClient.functions.invoke('instagram-publier', { body: { action: 'publier', id: id } });
+    var d = r.data || {};
+    if (r.error && !d.erreur){
+      // La page a arrêté d'attendre (Instagram lent) : on surveille le statut.
+      for (var k = 0; k < 36; k++){
+        msg(id, '⏳ Instagram traite les images… (' + (k * 5) + ' s)');
+        await new Promise(function(ok){ setTimeout(ok, 5000); });
+        var s2 = await sbClient.from('instagram_file').select('statut,permalink,erreur').eq('id', id).single();
+        var row = s2.data || {};
+        if (row.statut === 'publie'){ d = { ok: true, permalink: row.permalink }; break; }
+        if (row.statut === 'erreur'){ d = { ok: false, erreur: row.erreur }; break; }
+      }
+    }
+    if (!d.ok){
+      var detail = d.erreur || (r.error && r.error.message) || 'toujours en cours, appuie sur 🔄 dans une minute';
+      msg(id, '❌ ' + e(detail), '#c62828');
+      setTimeout(loadAdminInsta, 4000);
+      return;
+    }
+    msg(id, '✅ Publiée !' + (d.permalink ? ' <a href="' + e(d.permalink) + '" target="_blank">Voir sur Instagram ↗</a>' : ''), '#1b5e20');
+    setTimeout(loadAdminInsta, 4000);
+  }
+
+  // ── 📱 TikTok : mêmes images + texte adapté, à publier soi-même ──
+  function legendeTiktok(f, a){
+    var l = String(f.legende || '').split('\n');
+    var tete = [];
+    for (var i = 0; i < l.length && l[i].trim() !== ''; i++) tete.push(l[i]);
+    var m = String(f.legende || '').match(/(^|\n)(#[a-z0-9]+)/i); // 1er hashtag de la ligne des hashtags = la ville
+    var ville = m ? m[2] + ' ' : '';
+    var typeTag = a && a.type === 'location' ? '#alouer #location' : '#maisonavendre #avendre';
+    return tete.join('\n') +
+      '\n🤝 0 € de commission, contact direct avec le propriétaire' +
+      '\n👉 Réf. #' + f.annonce_id + ' sur immolibre.be (lien en bio)' +
+      '\n\n' + ville + typeTag + ' #immobilier #belgique #immobilierbelgique #sansagence #immolibre';
+  }
+  async function copier(t){
+    try { await navigator.clipboard.writeText(t); return true; } catch(_) {}
+    try {
+      var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); return ok;
+    } catch(_) { return false; }
+  }
+  window.igTiktok = async function(id){
+    var f = _igFile[id], a = f && _igAnnonces[f.annonce_id];
+    if (!f || !a){ alert('Rafraîchis la page (🔄) puis réessaie.'); return; }
+    var texte = legendeTiktok(f, a);
+    var copie = await copier(texte);
+    try {
+      var files = [];
+      if (f.images && f.images.length){
+        for (var n = 0; n < f.images.length; n++){
+          msg(id, '⏳ Préparation pour TikTok ' + (n + 1) + '/' + f.images.length + '…');
+          var rep = await fetch(f.images[n]);
+          if (!rep.ok) throw new Error('image ' + (n + 1) + ' introuvable');
+          files.push(new File([await rep.blob()], 'immolibre-' + f.annonce_id + '-' + (n + 1) + '.jpg', { type: 'image/jpeg' }));
+        }
+      } else {
+        var sources = [null].concat((_igChoix[id] || []).map(function(i){ return a.photos[i]; }).filter(Boolean));
+        for (var k = 0; k < sources.length; k++){
+          msg(id, '⏳ Préparation pour TikTok ' + (k + 1) + '/' + sources.length + '…');
+          var c = k === 0 ? await canvasCouverture(a) : await canvasPhoto(sources[k]);
+          var b = await versJpeg(c); c.width = 1; c.height = 1;
+          files.push(new File([b], 'immolibre-' + a.id + '-' + (k + 1) + '.jpg', { type: 'image/jpeg' }));
+        }
+      }
+      _igTk[id] = { files: files, texte: texte };
+      var peutPartager = !!(navigator.canShare && navigator.canShare({ files: files }));
+      msg(id,
+        '<div style="background:#fafafa;border:1.5px solid #e0e0e0;border-radius:12px;padding:10px 12px;margin-top:4px;">' +
+          '<div style="font-weight:800;color:#111;margin-bottom:6px;">📱 Prêt pour TikTok : ' + files.length + ' photos</div>' +
+          '<div style="color:#2e7d32;margin-bottom:8px;">' + (copie ? '✅ Texte copié : colle-le dans la description TikTok.' : 'Copie le texte avec le bouton ci-dessous.') + '</div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+            (peutPartager ? bouton('📤 Envoyer vers TikTok', 'igTkPartager(' + id + ')', '#000000') : '') +
+            bouton('⬇️ Télécharger les photos', 'igTkTelecharger(' + id + ')', '#1b5e20') +
+            bouton('📋 Copier le texte', 'igTkCopier(' + id + ')', '#555555') +
+          '</div>' +
+          '<div style="color:#888;margin-top:8px;line-height:1.5;">Dans TikTok : ＋ → Photos → choisis les images dans l\'ordre → ajoute une musique → colle le texte.</div>' +
+        '</div>');
+    } catch(err){ msg(id, '❌ TikTok : ' + e(err.message), '#c62828'); }
+  };
+  window.igTkPartager = async function(id){
+    var t = _igTk[id]; if (!t) return;
+    await copier(t.texte);
+    try { await navigator.share({ files: t.files }); }
+    catch(err){ if (err && err.name !== 'AbortError') alert('Partage impossible : ' + err.message + '\nUtilise « Télécharger les photos ».'); }
+  };
+  window.igTkTelecharger = function(id){
+    var t = _igTk[id]; if (!t) return;
+    t.files.forEach(function(file, i){
+      setTimeout(function(){
+        var u = URL.createObjectURL(file), lien = document.createElement('a');
+        lien.href = u; lien.download = file.name; document.body.appendChild(lien); lien.click(); lien.remove();
+        setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
+      }, i * 500);
+    });
+  };
+  window.igTkCopier = async function(id){
+    var t = _igTk[id]; if (!t) return;
+    alert((await copier(t.texte)) ? 'Texte copié ✅' : t.texte);
+  };
+
+  window.igValider = async function(id, maintenant){
+    if (maintenant && !confirm('Publier maintenant cette annonce sur Instagram ?')) return;
+    var r = await sbClient.from('instagram_file').select('*').eq('id', id).single();
+    if (r.error || !r.data){ alert('Proposition introuvable'); return; }
+    var f = r.data;
+    var carteEl = document.getElementById('igMsg-' + id);
+    var btns = carteEl ? carteEl.parentElement.querySelectorAll('button') : [];
+    btns.forEach(function(b){ b.disabled = true; b.style.opacity = .5; });
+    msg(id, '⏳ Préparation des images… (ne quitte pas la page)');
+    try {
+      var urls = await preparerImages(f);
+      var leg = (document.getElementById('igLeg-' + id) || {}).value || f.legende;
+      if (leg.length > 2200){ alert('Légende trop longue (2200 caractères max).'); return; }
+      var u = await sbClient.from('instagram_file').update({ images: urls, legende: leg, statut: 'valide', valide_le: new Date().toISOString(), erreur: null }).eq('id', id).eq('statut', 'propose');
+      if (u.error) throw new Error(u.error.message);
+      if (maintenant) return publierMaintenant(id);
+      msg(id, '✅ Validée : elle partira à 18h30.', '#1b5e20');
+      setTimeout(loadAdminInsta, 1500);
+    } catch(err){
+      btns.forEach(function(b){ b.disabled = false; b.style.opacity = 1; });
+      msg(id, '❌ ' + e(err.message), '#c62828');
+      alert('Instagram : ' + err.message);
+    }
+  };
+  window.igPublier = function(id){ if (confirm('Publier maintenant sur Instagram ?')) publierMaintenant(id); };
+  window.igReessayer = async function(id){
+    if (!confirm('Réessayer la publication sur Instagram ?')) return;
+    var u = await sbClient.from('instagram_file').update({ statut: 'valide', erreur: null }).eq('id', id).eq('statut', 'erreur');
+    if (u.error){ alert(u.error.message); return; }
+    publierMaintenant(id);
+  };
+  window.igAnnulerValidation = async function(id){
+    await sbClient.from('instagram_file').update({ statut: 'propose', valide_le: null }).eq('id', id).eq('statut', 'valide');
+    loadAdminInsta();
+  };
+  window.igPasser = async function(id, suivante){
+    await sbClient.from('instagram_file').update({ statut: 'ignore' }).eq('id', id);
+    if (suivante){
+      var r = await sbClient.rpc('instagram_preparer', { p_annonce_id: null });
+      if (r.data && !r.data.ok) alert(r.data.erreur);
+    }
+    loadAdminInsta();
+  };
+  window.igProposer = async function(){
+    var el = document.getElementById('igRef');
+    var n = parseInt(String(el && el.value || '').replace(/\D/g, ''), 10);
+    var r = await sbClient.rpc('instagram_preparer', { p_annonce_id: n > 0 ? n : null });
+    if (r.error){ alert(r.error.message); return; }
+    if (!r.data.ok){ alert('Impossible : ' + r.data.erreur); return; }
+    if (el) el.value = '';
+    loadAdminInsta();
+  };
+
+  // Onglet « 📸 Insta » dans l'admin
+  var PANNEAUX = ['adminAnnonces','adminAgences','adminUtilisateurs','adminSignalements','adminContacts'];
+  var BOUTONS = ['annonces','agences','utilisateurs','signalements','contacts'];
+  var _prec = window.switchAdminTab;
+  window.switchAdminTab = function(tab){
+    var bi = document.getElementById('adminTab-insta'), pi = document.getElementById('adminInsta');
+    if (tab === 'insta'){
+      BOUTONS.forEach(function(t){ var b = document.getElementById('adminTab-' + t); if (b){ b.style.background = '#fff'; b.style.color = '#666'; } });
+      PANNEAUX.forEach(function(p){ var x = document.getElementById(p); if (x) x.classList.add('hidden'); });
+      if (bi){ bi.style.background = '#1b5e20'; bi.style.color = '#fff'; }
+      if (pi) pi.classList.remove('hidden');
+      loadAdminInsta();
+      return;
+    }
+    if (bi){ bi.style.background = '#fff'; bi.style.color = '#666'; }
+    if (pi) pi.classList.add('hidden');
+    return _prec(tab);
   };
 })();
 </script>

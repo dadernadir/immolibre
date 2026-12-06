@@ -30,7 +30,7 @@ Dernière mise à jour : 06/12/2026.
 ## ⚠️ Version en ligne : v158 (point du 06/12/2026) — prochaine : v159
 
 - **Toujours repartir du zip `immolibre-deploy-v158.zip`.** `sw.js` : `CACHE_NAME = 'immolibre-v158'`, à monter à chaque version.
-- ⚠️ Les fichiers du site dans CE dépôt sont encore en **v153** : ne pas s'en servir comme base tant que le zip v158 n'y est pas.
+- Les fichiers du site dans ce dépôt sont en **v158** (identiques au zip v158, synchronisés le 06/12/2026).
 - v158 = v155 + script `tools/patch_v156_insta.py` (+ `tools/insta_admin.js`) (ces outils ne sont pas encore dans ce dépôt).
 
 | Version | Contenu |
@@ -50,6 +50,19 @@ Dernière mise à jour : 06/12/2026.
   ne peut plus être remise en ligne par son propriétaire ; l'admin la débloque en la repassant « disponible ».
   (Règle le point « un propriétaire peut remettre en Disponible une annonce hors ligne ».) #793 bloquée.
 - Edge function `relance-inscrits` + cron quotidien 10:00 UTC.
+
+**Audit d'accessibilité de la v158 (06/12/2026 ; axe-core + tests clavier dans Chromium)** — corrections proposées pour v159 :
+1. 🔴 Cartes d'annonces = `<div class="card" onclick>` : impossible d'ouvrir une annonce au clavier ou avec un lecteur
+   d'écran (0 `tabindex` dans index.html). → `role="link" tabindex="0"` + Entrée/Espace, ou lien `<a href="/annonce/ID">`.
+2. 🔴 Fenêtres (`.overlay` role=dialog) : Échap ne les ferme pas, le focus n'y entre pas, pas de nom (`aria-labelledby`).
+3. 🔴 Contrastes : bouton orange « Publier mon bien » blanc sur #f57f17 = 2,65 (min 4,5) → #b45309 (5,0) ou #c05600 (4,6) ;
+   logo « libre » orange idem ; gris #888 (3,5), #999, #aaa sur blanc → #6b6b6b / #707070.
+4. 🟠 Menus déroulants sans nom : `#provinceFilter`, `#kindFilter` (+ 4 dans le calculateur, dont les `<label>` n'ont pas de `for`).
+5. 🟠 Onglets Connexion / Inscription : `role="tab"` sans `role="tablist"` parent (ni `aria-selected`).
+6. 🟠 Liens du pied de page et « Estimer mon bien / Frais notaire » en `<span onclick>` : inaccessibles au clavier (12 visibles).
+7. 🟡 `input:focus,select:focus{outline:none}` : focus peu visible ; boutons à symbole seul (‹ › 👁️ 🔄 ⚙) sans `aria-label` ;
+   liens du pied de page hauts de 13 px (cible tactile < 24 px) ; article de blog : titre h3 après h1, pas de `<main>`.
+OK : langue FR/NL correcte, pas de zoom bloqué, pas de défilement horizontal à 320 px, toasts annoncés (role=status).
 
 **Règles ajoutées**
 - Jamais de secret (clé Resend, token Instagram, keystore) dans le site, le dépôt ou le chat.
